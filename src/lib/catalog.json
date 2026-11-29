@@ -6,7 +6,7 @@
         {
           "name": "VPS 2C / 4G",
           "price": 120000,
-          "tag": "Pemula",
+          "tag": "Starter",
           "specs": [
             [
               "CPU",
@@ -29,12 +29,12 @@
               "1 IPv4"
             ]
           ],
-          "note": "Cocok untuk bot, cron job, dan web ringan."
+          "note": "Suited to bots, cron jobs, and light web workloads."
         },
         {
           "name": "VPS 4C / 8G",
           "price": 165000,
-          "tag": "Terpopuler",
+          "tag": "Most popular",
           "featured": true,
           "specs": [
             [
@@ -58,12 +58,12 @@
               "1 IPv4"
             ]
           ],
-          "note": "Pilihan aman untuk aplikasi produksi dan API."
+          "note": "A safe choice for production apps and APIs."
         },
         {
           "name": "VPS 6C / 16G",
           "price": 199000,
-          "tag": "Populer",
+          "tag": "Popular",
           "specs": [
             [
               "CPU",
@@ -86,12 +86,12 @@
               "1 IPv4"
             ]
           ],
-          "note": "Untuk database dan container cluster."
+          "note": "For databases and container clusters."
         },
         {
           "name": "VPS 8C / 32G",
           "price": 245000,
-          "tag": "Skala",
+          "tag": "Scale",
           "specs": [
             [
               "CPU",
@@ -114,7 +114,7 @@
               "1 IPv4"
             ]
           ],
-          "note": "Beban kerja menengah dengan banyak proses paralel."
+          "note": "Medium workloads with many parallel processes."
         },
         {
           "name": "VPS 16C / 32G",
@@ -142,7 +142,7 @@
               "1 IPv4"
             ]
           ],
-          "note": "Untuk aplikasi berat dan traffic tinggi."
+          "note": "For heavy applications and high traffic."
         },
         {
           "name": "VPS 16C / 64G",
@@ -170,7 +170,7 @@
               "1 IPv4"
             ]
           ],
-          "note": "Virtualisasi, game server, dan rendering."
+          "note": "Virtualization, game servers, and rendering."
         },
         {
           "name": "VPS 32C / 64G",
@@ -198,7 +198,7 @@
               "1 IPv4"
             ]
           ],
-          "note": "Cluster produksi skala besar."
+          "note": "Large-scale production clusters."
         },
         {
           "name": "VPS 32C / 128G",
@@ -226,7 +226,7 @@
               "1 IPv4"
             ]
           ],
-          "note": "Beban maksimal, database in-memory, big data."
+          "note": "Maximum load, in-memory databases, big data."
         }
       ]
     },
@@ -236,7 +236,7 @@
         {
           "name": "Hosting Lite",
           "price": 30000,
-          "tag": "Pemula",
+          "tag": "Starter",
           "specs": [
             [
               "Website",
@@ -259,12 +259,12 @@
               "Selamanya"
             ]
           ],
-          "note": "Cocok untuk website pribadi dan portofolio."
+          "note": "Suited to personal websites and portfolios."
         },
         {
           "name": "Hosting Pro",
           "price": 49000,
-          "tag": "Terpopuler",
+          "tag": "Most popular",
           "featured": true,
           "specs": [
             [
@@ -288,12 +288,12 @@
               "Selamanya"
             ]
           ],
-          "note": "Untuk bisnis kecil dan blog aktif."
+          "note": "For small businesses and active blogs."
         },
         {
           "name": "Hosting Business",
           "price": 99000,
-          "tag": "Skala",
+          "tag": "Scale",
           "specs": [
             [
               "Website",
@@ -316,7 +316,7 @@
               "Selamanya"
             ]
           ],
-          "note": "Untuk agency dan toko online."
+          "note": "For agencies and online stores."
         }
       ]
     },
@@ -326,7 +326,7 @@
         {
           "name": "MC Starter",
           "price": 30000,
-          "tag": "Pemula",
+          "tag": "Starter",
           "specs": [
             [
               "RAM",
@@ -349,12 +349,12 @@
               "Java & Bedrock"
             ]
           ],
-          "note": "Cocok untuk main bareng teman."
+          "note": "Suited to playing with friends."
         },
         {
           "name": "MC Pro",
           "price": 65000,
-          "tag": "Terpopuler",
+          "tag": "Most popular",
           "featured": true,
           "specs": [
             [
@@ -378,12 +378,12 @@
               "Java & Bedrock"
             ]
           ],
-          "note": "Plugin dan modpack ringan lancar."
+          "note": "Light plugins and modpacks run smoothly."
         },
         {
           "name": "MC Extreme",
           "price": 130000,
-          "tag": "Skala",
+          "tag": "Scale",
           "specs": [
             [
               "RAM",
@@ -406,7 +406,7 @@
               "Java & Bedrock"
             ]
           ],
-          "note": "Server komunitas dengan banyak plugin."
+          "note": "Community servers with many plugins."
         }
       ]
     },
@@ -417,7 +417,7 @@
           "name": "VDS Power Plus",
           "price": 1750000,
           "old": 2900000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -440,13 +440,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Pro",
           "price": 2050000,
           "old": 3400000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "featured": true,
           "specs": [
             [
@@ -470,13 +470,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Premium",
           "price": 2450000,
           "old": 4100000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -499,13 +499,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Ultra",
           "price": 2900000,
           "old": 4850000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -528,13 +528,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Premium+",
           "price": 4100000,
           "old": 6800000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -557,13 +557,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Advanced",
           "price": 5500000,
           "old": 9150000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -586,13 +586,13 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         },
         {
           "name": "VDS Power Turbo",
           "price": 7600000,
           "old": 12650000,
-          "tag": "Diskon 40%",
+          "tag": "40% off",
           "specs": [
             [
               "CPU",
@@ -615,7 +615,7 @@
               "99.99%"
             ]
           ],
-          "note": "Managed server, IPv4 dedicated, DDoS protection."
+          "note": "Managed server, dedicated IPv4, DDoS protection."
         }
       ]
     },
@@ -625,7 +625,7 @@
         {
           "name": "Token Starter",
           "price": 30000,
-          "tag": "5M Token",
+          "tag": "5M tokens",
           "specs": [
             [
               "Token",
@@ -637,7 +637,7 @@
             ],
             [
               "Model",
-              "Semua model"
+              "All models"
             ],
             [
               "Format",
@@ -648,12 +648,12 @@
               "QRIS"
             ]
           ],
-          "note": "Cocok untuk coba-coba dan project kecil."
+          "note": "Suited to experiments and small projects."
         },
         {
           "name": "Token Pro",
           "price": 120000,
-          "tag": "Terpopuler",
+          "tag": "Most popular",
           "featured": true,
           "specs": [
             [
@@ -666,7 +666,7 @@
             ],
             [
               "Model",
-              "Semua model"
+              "All models"
             ],
             [
               "Format",
@@ -677,12 +677,12 @@
               "QRIS"
             ]
           ],
-          "note": "Untuk pemakaian harian dan coding agent."
+          "note": "For daily use and coding agents."
         },
         {
           "name": "Token Business",
           "price": 420000,
-          "tag": "Skala",
+          "tag": "Scale",
           "specs": [
             [
               "Token",
@@ -694,7 +694,7 @@
             ],
             [
               "Model",
-              "Semua model"
+              "All models"
             ],
             [
               "Format",
@@ -705,7 +705,7 @@
               "QRIS"
             ]
           ],
-          "note": "Untuk tim dan aplikasi produksi."
+          "note": "For teams and production applications."
         }
       ]
     }

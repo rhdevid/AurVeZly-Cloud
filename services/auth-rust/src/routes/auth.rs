@@ -30,11 +30,11 @@ pub async fn signup(
     Json(input): Json<SignupInput>,
 ) -> Result<Response, AppError> {
     let email = validation::normalize_email(&input.email)
-        .ok_or_else(|| AppError::bad_request("Email atau password tidak valid."))?;
+        .ok_or_else(|| AppError::bad_request("Email or password is invalid."))?;
 
     if !validation::is_valid_signup_credentials(&input.name, &input.password) {
         return Err(AppError::bad_request(
-            "Nama atau password tidak memenuhi ketentuan.",
+            "Name or password does not meet the requirements.",
         ));
     }
 
@@ -51,7 +51,7 @@ pub async fn signup(
     .await
     .map_err(|error| {
         if db::is_unique_violation(&error) {
-            AppError::conflict("Akun tidak dapat dibuat dengan data tersebut.")
+            AppError::conflict("An account cannot be created with the supplied data.")
         } else {
             AppError::internal()
         }
@@ -71,15 +71,15 @@ pub async fn login(
     Json(input): Json<LoginInput>,
 ) -> Result<Response, AppError> {
     let email = validation::normalize_email(&input.email)
-        .ok_or_else(|| AppError::unauthorized("Email atau password salah."))?;
+        .ok_or_else(|| AppError::unauthorized("Email or password is incorrect."))?;
 
     let user = users::find_user_by_email(&state.db, &email)
         .await
         .map_err(|_| AppError::internal())?
-        .ok_or_else(|| AppError::unauthorized("Email atau password salah."))?;
+        .ok_or_else(|| AppError::unauthorized("Email or password is incorrect."))?;
 
     if !security::verify_password(&input.password, &user.password_hash) {
-        return Err(AppError::unauthorized("Email atau password salah."));
+        return Err(AppError::unauthorized("Email or password is incorrect."));
     }
 
     let user_id = user.id;
@@ -97,12 +97,12 @@ pub async fn current_user(
     headers: HeaderMap,
 ) -> Result<Json<UserView>, AppError> {
     let token = session_token_from_headers(&headers)
-        .ok_or_else(|| AppError::unauthorized("Sesi tidak valid."))?;
+        .ok_or_else(|| AppError::unauthorized("The session is not valid."))?;
 
     let user = users::find_user_by_session_token(&state.db, &security::hash_session_token(token))
         .await
         .map_err(|_| AppError::internal())?
-        .ok_or_else(|| AppError::unauthorized("Sesi tidak valid."))?;
+        .ok_or_else(|| AppError::unauthorized("The session is not valid."))?;
 
     Ok(Json(UserView::from(user)))
 }

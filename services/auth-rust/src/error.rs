@@ -52,7 +52,7 @@ impl AppError {
     pub fn internal() -> Self {
         Self {
             status: StatusCode::INTERNAL_SERVER_ERROR,
-            message: "Permintaan tidak dapat diproses.",
+            message: "The request could not be processed.",
         }
     }
 }

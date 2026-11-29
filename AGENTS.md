@@ -1,27 +1,27 @@
 # Agent instructions — AurVeZly Cloud
 
-Aturan kerja untuk coding agent yang menyentuh repo ini.
+Working rules for any coding agent that touches this repository.
 
-## Peta project
+## Project map
 
-| Path | Isi |
+| Path | Contents |
 |---|---|
-| `src/` | Next.js App Router. Wajib static export (`output: 'export'`). |
-| `services/gateway/` | Hono API publik. Satu tanggung jawab per file. |
-| `services/auth-rust/` | Axum + SQLx. Modul: `config`, `security`, `validation`, `db`, `routes`. |
-| `dist/` | Build frontend yang di-commit. Regenerate dengan `npm run build:dist`. |
-| `.github/workflows/ci.yml` | CI wajib hijau sebelum merge. |
+| `src/` | Next.js App Router. Static export is mandatory (`output: 'export'`). |
+| `services/gateway/` | Public Hono API. One responsibility per file. |
+| `services/auth-rust/` | Axum + SQLx. Modules: `config`, `security`, `validation`, `db`, `routes`. |
+| `dist/` | Committed frontend build. Regenerate with `npm run build:dist`. |
+| `.github/workflows/ci.yml` | CI must be green before merging. |
 
-## Gaya kode
+## Code style
 
-- **Komentar bahasa Inggris.** Doc-comment di setiap fungsi/publik item, komentar singkat untuk variabel yang tidak jelas maksudnya.
-- **Jangan komentari setiap baris.** Komentar menjelaskan *mengapa*, bukan mengulang *apa*.
-- Satu file = satu tanggung jawab. File > 200 baris biasanya perlu dipecah.
-- Rust: `rustfmt` + `clippy -D warnings` wajib bersih.
-- TypeScript: `strict: true`, import relatif pakai ekstensi `.js` (NodeNext).
-- Nama variabel deskriptif; hindari singkatan kecuali yang lazim (`db`, `id`, `url`).
+- **English comments.** Doc-comment every function and public item; add a short comment for any variable whose intent is not obvious.
+- **Do not comment every line.** Comments explain *why*, never restate *what* the code already says.
+- One file = one responsibility. A file over ~200 lines usually needs splitting.
+- Rust: `rustfmt` and `clippy -D warnings` must be clean.
+- TypeScript: `strict: true`; relative imports use the `.js` extension (NodeNext).
+- Descriptive variable names; avoid abbreviations except well-known ones (`db`, `id`, `url`).
 
-## Pemeriksaan wajib sebelum commit
+## Required checks before committing
 
 ```bash
 npm run typecheck && npm run build
@@ -30,19 +30,19 @@ cargo fmt --manifest-path services/auth-rust/Cargo.toml -- --check
 cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings
 ```
 
-## Batasan keamanan
+## Security constraints
 
-- Jangan pernah commit `.env`, kredensial, token, private key, atau data pelanggan.
-- Password: Argon2id. Sesi: simpan hanya SHA-256 digest token.
-- SQL selalu parameterized. Tidak ada string interpolation ke query.
-- Error login harus generik (cegah enumerasi akun).
-- Service Rust tidak boleh diekspos publik; hanya gateway.
-- Frontend boleh cache data tampilan di localStorage, tapi **bukan** sebagai bukti autentikasi — selalu panggil `/auth/me`.
-- Jangan menambahkan pengumpulan pembayaran atau mengklaim angka billing demo sebagai data nyata.
+- Never commit `.env`, credentials, tokens, private keys, or customer data.
+- Passwords: Argon2id. Sessions: store only the SHA-256 digest of the token.
+- SQL is always parameterized. Never interpolate strings into a query.
+- Login errors must stay generic to prevent account enumeration.
+- The Rust service must never be exposed publicly; only the gateway is public.
+- The frontend may cache display data in localStorage, but **never** as proof of authentication — always call `/auth/me`.
+- Do not add payment collection or present demo billing figures as real data.
 
-## Disiplin Git
+## Git discipline
 
-- Satu commit per milestone yang bermakna dan bisa di-review.
-- **Jangan** membuat commit kosong/palsu demi menambah jumlah commit.
-- Jangan pernah `force-push` ke `main`.
-- Format pesan: `type(scope): ringkasan` — mis. `feat(auth): add session rotation`.
+- One commit per meaningful, reviewable milestone.
+- **Never** create empty or fake commits just to inflate the commit count.
+- Never `force-push` to `main`.
+- Message format: `type(scope): summary` — e.g. `feat(auth): add session rotation`.

@@ -32,7 +32,7 @@ export function registerAuthProxy(
   app.all('/api/v1/auth/*', async (context) => {
     const path = new URL(context.req.url).pathname.replace('/api/v1', '');
     if (!ALLOWED_AUTH_PATHS.has(path)) {
-      return jsonError('Route tidak ditemukan.', 404);
+      return jsonError('Route not found.', 404);
     }
 
     const upstreamBase = context.env?.AUTH_SERVICE_URL ?? DEFAULT_AUTH_SERVICE_URL;
@@ -71,7 +71,7 @@ export function registerAuthProxy(
         headers: responseHeaders,
       });
     } catch {
-      return jsonError('Layanan autentikasi sementara tidak tersedia.', 502);
+      return jsonError('The authentication service is temporarily unavailable.', 502);
     }
   });
 }

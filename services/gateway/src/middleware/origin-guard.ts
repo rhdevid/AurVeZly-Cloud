@@ -20,7 +20,7 @@ export const originGuard: MiddlewareHandler<{ Bindings: GatewayEnv }> = async (
   const requestOrigin = context.req.header('Origin');
 
   if (requestOrigin && requestOrigin !== expectedOrigin) {
-    return jsonError('Origin tidak diizinkan.', 403);
+    return jsonError('Origin is not allowed.', 403);
   }
 
   return cors({

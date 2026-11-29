@@ -1,0 +1,4 @@
+# Local sandbox build helper: the Alpine sandbox has no system C toolchain,
+# so link with the rust-lld shipped inside the Rust toolchain.
+[target.x86_64-unknown-linux-musl]
+linker = "/tmp/rustup/toolchains/stable-x86_64-unknown-linux-musl/lib/rustlib/x86_64-unknown-linux-musl/bin/rust-lld"
