@@ -1,11 +1,20 @@
+/**
+ * Gateway entrypoint: serves the Hono app on the configured port.
+ */
+
 import { serve } from '@hono/node-server';
+
 import { createApp } from './app.js';
 
-const port = Number(process.env.GATEWAY_PORT ?? 8787);
-const app = createApp();
-const server = serve({ fetch: app.fetch, port, hostname: '0.0.0.0' });
-console.log(`AurVeZly Hono gateway listening on :${port}`);
+/** Default port used when `PORT` is not provided. */
+const DEFAULT_PORT = 8787;
 
-for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.on(signal, () => server.close(() => process.exit(0)));
-}
+/** Resolved listening port. */
+const port = Number(process.env.PORT ?? DEFAULT_PORT);
+
+/** Wired gateway application. */
+const app = createApp();
+
+serve({ fetch: app.fetch, port }, (info) => {
+  console.log(`AurVeZly gateway listening on http://localhost:${info.port}`);
+});
