@@ -1,25 +1,48 @@
 # Agent instructions — AurVeZly Cloud
 
-## Project layout
-- `src/`: Next.js App Router frontend; static export is required for the Pages frontend.
-- `services/gateway/`: public Hono API gateway, Node.js.
-- `services/auth-rust/`: private Rust/Axum auth service and SQLx PostgreSQL migrations.
-- `dist/`: committed generated static frontend build. Regenerate with `npm run build:dist` after frontend changes.
-- Payments, invoices, server provisioning, and AI consumption are out of scope until separately requested.
+Aturan kerja untuk coding agent yang menyentuh repo ini.
 
-## Required checks
-- Frontend: `npm run typecheck`, `npm run build`, `npm run build:dist`.
-- Gateway: `npm --prefix services/gateway test` and `npm --prefix services/gateway run typecheck`.
-- Rust: `cargo fmt --manifest-path services/auth-rust/Cargo.toml -- --check`, `cargo test --manifest-path services/auth-rust/Cargo.toml`.
-- Full-stack: `docker compose up --build -d`, then signup/login/me/logout integration checks against `http://localhost:8787`.
+## Peta project
 
-## Security constraints
-- Never commit `.env`, credentials, tokens, private keys, real customer data, or session contents.
-- Use Argon2id for password hashing, parameterized SQL, generic login errors, HttpOnly/SameSite cookies, secure production cookies, origin allowlisting, bounded request bodies, and auth rate limiting.
-- Never expose the Rust service publicly; only the gateway is public.
-- Frontend localStorage may cache display data only; it is not authentication proof. Ask `/auth/me` to validate server-side session.
-- Do not add payment collection or claim the demo billing/service values are real.
+| Path | Isi |
+|---|---|
+| `src/` | Next.js App Router. Wajib static export (`output: 'export'`). |
+| `services/gateway/` | Hono API publik. Satu tanggung jawab per file. |
+| `services/auth-rust/` | Axum + SQLx. Modul: `config`, `security`, `validation`, `db`, `routes`. |
+| `dist/` | Build frontend yang di-commit. Regenerate dengan `npm run build:dist`. |
+| `.github/workflows/ci.yml` | CI wajib hijau sebelum merge. |
 
-## Git discipline
-- Make a commit after each meaningful, reviewable implementation milestone and push it to `main` immediately as requested by the repository owner.
-- Do not create empty/fake commits. Never force-push.
+## Gaya kode
+
+- **Komentar bahasa Inggris.** Doc-comment di setiap fungsi/publik item, komentar singkat untuk variabel yang tidak jelas maksudnya.
+- **Jangan komentari setiap baris.** Komentar menjelaskan *mengapa*, bukan mengulang *apa*.
+- Satu file = satu tanggung jawab. File > 200 baris biasanya perlu dipecah.
+- Rust: `rustfmt` + `clippy -D warnings` wajib bersih.
+- TypeScript: `strict: true`, import relatif pakai ekstensi `.js` (NodeNext).
+- Nama variabel deskriptif; hindari singkatan kecuali yang lazim (`db`, `id`, `url`).
+
+## Pemeriksaan wajib sebelum commit
+
+```bash
+npm run typecheck && npm run build
+npm --prefix services/gateway run typecheck && npm --prefix services/gateway test
+cargo fmt --manifest-path services/auth-rust/Cargo.toml -- --check
+cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings
+```
+
+## Batasan keamanan
+
+- Jangan pernah commit `.env`, kredensial, token, private key, atau data pelanggan.
+- Password: Argon2id. Sesi: simpan hanya SHA-256 digest token.
+- SQL selalu parameterized. Tidak ada string interpolation ke query.
+- Error login harus generik (cegah enumerasi akun).
+- Service Rust tidak boleh diekspos publik; hanya gateway.
+- Frontend boleh cache data tampilan di localStorage, tapi **bukan** sebagai bukti autentikasi — selalu panggil `/auth/me`.
+- Jangan menambahkan pengumpulan pembayaran atau mengklaim angka billing demo sebagai data nyata.
+
+## Disiplin Git
+
+- Satu commit per milestone yang bermakna dan bisa di-review.
+- **Jangan** membuat commit kosong/palsu demi menambah jumlah commit.
+- Jangan pernah `force-push` ke `main`.
+- Format pesan: `type(scope): ringkasan` — mis. `feat(auth): add session rotation`.
