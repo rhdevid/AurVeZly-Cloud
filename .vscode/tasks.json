@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Frontend: typecheck", "type": "npm", "script": "typecheck", "group": "build", "problemMatcher": "$tsc" },
+    { "label": "Frontend: build dist", "type": "npm", "script": "build:dist", "group": "build", "problemMatcher": [] },
+    { "label": "Gateway: tests", "type": "shell", "command": "npm --prefix services/gateway test", "group": "test", "problemMatcher": [] },
+    { "label": "Auth: Rust tests", "type": "shell", "command": "cargo test --manifest-path services/auth-rust/Cargo.toml", "group": "test", "problemMatcher": [] },
+    { "label": "Stack: Compose up", "type": "shell", "command": "docker compose up --build -d", "problemMatcher": [] }
+  ]
+}
