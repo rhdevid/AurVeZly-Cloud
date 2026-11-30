@@ -159,7 +159,7 @@ export default function HomeClient() {
       <footer className="footer">
         <div className="shell footer-row">
           <div><a className="brand" href="/">AurVeZly<span>Cloud</span></a><p>Cloud infrastructure for projects that keep moving.</p></div>
-          <div className="footer-links"><a href="#services">Services</a><a href="#ai">AI Gateway</a><a href="/login/">Sign in</a><a href="/dashboard/">Dashboard</a></div>
+          <div className="footer-links"><a href="#services">Services</a><a href="#ai">AI Gateway</a><a href="/terms/">Syarat &amp; Ketentuan</a><a href="/refund-policy/">Kebijakan Refund</a><a href="/privacy-policy/">Kebijakan Privasi</a><a href="/login/">Sign in</a><a href="/dashboard/">Dashboard</a></div>
           <small>© 2026 AurVeZly Cloud · MIT</small>
         </div>
       </footer>

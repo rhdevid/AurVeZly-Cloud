@@ -115,6 +115,18 @@ cargo build --release --manifest-path services/auth-rust/Cargo.toml
 
 ---
 
+## Legal pages
+
+Three static legal documents are published for payment-gateway verification (Midtrans/QRIS):
+
+- `/terms/` — Terms of Service: acceptable use, prohibited activity, billing, suspension, SLA, liability.
+- `/refund-policy/` — Refund Policy: eligibility, exclusions, submission steps, 3–7 business day payout window.
+- `/privacy-policy/` — Privacy Policy: collected data, purpose, security, third-party processors, user rights.
+
+All three are Server Components rendered through `src/components/LegalPage.tsx`, share the site's glass/ambient
+design tokens, and are linked from the marketing footer. They are fully static, so they work with
+`output: 'export'` and Cloudflare Pages without any runtime.
+
 ## API
 
 Base path: `/api/v1`
