@@ -1,6 +1,8 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { useLanguage } from '@/components/LanguageProvider';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 /** Authenticated user profile returned by the auth service. */
 type AuthUser = { id: string; email: string; name: string };
@@ -11,6 +13,7 @@ type Mode = 'login' | 'signup';
 const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || 'http://localhost:8787/api/v1').replace(/\/$/, '');
 
 export default function LoginClient() {
+  const { t } = useLanguage();
   const [mode, setMode] = useState<Mode>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -43,18 +46,18 @@ export default function LoginClient() {
         body: JSON.stringify(mode === 'signup' ? { name: name.trim(), email: email.trim(), password } : { email: email.trim(), password }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string; email?: string; name?: string };
-      if (!response.ok) throw new Error(data.error || 'The request could not be processed.');
-      if (!data.email) throw new Error('The authentication response was not valid.');
+      if (!response.ok) throw new Error(data.error || t('auth.errInvalid'));
+      if (!data.email) throw new Error(t('auth.errInvalid'));
       // Cache name/email for display only. The dashboard always verifies the HttpOnly cookie via /auth/me.
       localStorage.setItem('aurvezly.profile.v1', JSON.stringify({ email: data.email, name: data.name || data.email.split('@')[0] }));
       window.location.assign('/dashboard/');
     } catch (cause) {
       setError(
         cause instanceof TypeError
-          ? 'The API is unavailable. Make sure the Hono gateway and Rust auth service are running.'
+          ? t('auth.errApi')
           : cause instanceof Error
             ? cause.message
-            : 'Something went wrong.',
+            : t('auth.errGeneric'),
       );
     } finally {
       setBusy(false);
@@ -67,21 +70,24 @@ export default function LoginClient() {
   return (
     <main className="auth-screen">
       <div className="ambient" aria-hidden="true"><span className="a1" /><span className="a2" /></div>
-      <a className="brand auth-brand" href="/">AurVeZly<span>Cloud</span></a>
+      <div className="auth-topbar">
+        <a className="brand auth-brand" href="/">AurVeZly<span>Cloud</span></a>
+        <LanguageSwitcher compact />
+      </div>
       <section className="glass auth-card">
-        <h1>{mode === 'signup' ? 'Create an account' : 'Sign in to your account'}</h1>
-        <p>Manage services, invoices, and API keys from one place.</p>
+        <h1>{mode === 'signup' ? t('auth.signUpTitle') : t('auth.signInTitle')}</h1>
+        <p>{t('auth.sub')}</p>
         <div className="auth-mode" role="tablist" aria-label="Authentication type">
-          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => switchMode('login')}>Sign in</button>
-          <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => switchMode('signup')}>Create account</button>
+          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => switchMode('login')}>{t('auth.tabSignIn')}</button>
+          <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => switchMode('signup')}>{t('auth.tabSignUp')}</button>
         </div>
         <form onSubmit={submit}>
           {mode === 'signup' && (
-            <label>Name<input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} minLength={1} maxLength={80} required placeholder="Your name" /></label>
+            <label>{t('auth.name')}<input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} minLength={1} maxLength={80} required placeholder={t('auth.phName')} /></label>
           )}
-          <label>Email<input autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} required placeholder="name@email.com" /></label>
+          <label>{t('auth.email')}<input autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} required placeholder={t('auth.phEmail')} /></label>
           <label>
-            Password
+            {t('auth.password')}
             <div className="password-wrap">
               <input
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
@@ -91,19 +97,19 @@ export default function LoginClient() {
                 minLength={mode === 'signup' ? 12 : 1}
                 maxLength={128}
                 required
-                placeholder={mode === 'signup' ? 'At least 12 characters' : 'Account password'}
+                placeholder={mode === 'signup' ? t('auth.phPassSignUp') : t('auth.phPassLogin')}
               />
-              <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>
+              <button type="button" onClick={() => setShow(!show)} aria-label={show ? t('auth.hide') : t('auth.show')}>{show ? t('auth.hide') : t('auth.show')}</button>
             </div>
           </label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button blue-button full" type="submit" disabled={busy}>
-            {busy ? 'Processing…' : mode === 'signup' ? 'Create account' : 'Sign in'}
+            {busy ? t('auth.processing') : mode === 'signup' ? t('auth.submitSignUp') : t('auth.submitSignIn')}
           </button>
         </form>
-        <div className="auth-bottom"><a href="/">Back to the home page</a><span>Secure session · HttpOnly cookie</span></div>
+        <div className="auth-bottom"><a href="/">{t('auth.backHome')}</a><span>{t('auth.secure')}</span></div>
       </section>
-      <p className="auth-disclaimer">Accounts require a configured AurVeZly backend service.</p>
+      <p className="auth-disclaimer">{t('auth.disclaimer')}</p>
     </main>
   );
 }
