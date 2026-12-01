@@ -197,3 +197,205 @@ Open the repository root in VS Code. The following are already provided:
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## Bahasa Indonesia
+
+# AurVeZly Cloud
+
+Toko depan cloud dan dasbor akun: VPS, Shared Hosting, Minecraft Hosting, VDS, dan AI Token Gateway.
+
+Repositori ini berisi **tiga bagian yang benar-benar berjalan**:
+
+| Bagian | Teknologi | Peran |
+|---|---|---|
+| `src/` | Next.js 15 (App Router) + Tailwind CSS | Frontend, diekspor statis ke `dist/` |
+| `services/gateway/` | Hono (Node.js) | API publik: validasi origin, rate limiting, proxy auth |
+| `services/auth-rust/` | Rust + Axum + SQLx | Autentikasi pribadi: Argon2id, sesi PostgreSQL |
+
+> **Status fitur:** signup, login, pemeriksaan sesi (`/auth/me`), dan logout **benar-benar berjalan** terhadap PostgreSQL.
+> Pembayaran, invoice, provisioning server, dan penggunaan AI **belum diimplementasikan** — angka yang ditampilkan di dasbor bersifat ilustratif.
+
+---
+
+## Arsitektur
+
+```text
+Browser (Next.js static export)
+        │  HTTPS + HttpOnly session cookie
+        ▼
+Hono gateway  ── publik, port 8787
+        │  jaringan Docker pribadi
+        ▼
+Rust Axum auth service ── SQLx ── PostgreSQL 16
+```
+
+Browser **hanya boleh** berbicara dengan gateway. Gateway memvalidasi `Origin`, membatasi rate percobaan login per IP, dan hanya meneruskan rute auth ke Rust. Rust memiliki hashing password, persistensi pengguna/sesi, dan penerbitan cookie. Layanan Rust **tidak pernah** diekspos secara publik.
+
+---
+
+## Tata Letak Repositori
+
+```text
+.
+├── src/                          # Next.js App Router
+│   ├── app/                      # rute: /, /login, /dashboard
+│   ├── components/               # komponen klien
+│   └── lib/catalog.json          # data katalog layanan dan model AI
+├── services/
+│   ├── gateway/                  # Gateway API Hono
+│   │   ├── src/config/env.ts     # konfigurasi dan konstanta
+│   │   ├── src/lib/              # helper murni (rate limit, respons)
+│   │   ├── src/middleware/       # header keamanan, origin guard, rate limit
+│   │   ├── src/routes/           # kesehatan, proxy auth
+│   │   └── test/                 # suites node:test
+│   └── auth-rust/                # Layanan auth Rust Axum
+│       ├── src/config.rs         # konfigurasi dari lingkungan
+│       ├── src/security.rs       # Argon2id + token sesi
+│       ├── src/validation.rs     # validasi input
+│       ├── src/db/               # kueri pengguna dan sesi
+│       ├── src/routes/           # handler auth dan kesehatan
+│       └── migrations/           # skema PostgreSQL
+├── dist/                         # output build frontend yang di-commit
+├── .vscode/                      # pengaturan, tugas, peluncuran, ekstensi
+├── .github/workflows/ci.yml      # CI: frontend + gateway + rust
+└── AGENTS.md                     # aturan kerja untuk agen coding
+```
+
+---
+
+## Menjalankan Secara Lokal
+
+### 1. Siapkan lingkungan
+
+```bash
+cp .env.example .env
+```
+
+Isi `POSTGRES_PASSWORD` dan `SESSION_SECRET` dengan nilai acak panjang. **Jangan pernah commit `.env`.**
+
+### 2. Mulai PostgreSQL + Rust + Gateway
+
+```bash
+docker compose up --build -d
+docker compose ps
+```
+
+- Kesehatan gateway: `http://localhost:8787/health`
+- Kesehatan Rust (hanya internal): `http://auth:8081/healthz`
+
+### 3. Mulai frontend
+
+```bash
+npm ci
+NEXT_PUBLIC_AUTH_API_URL=http://localhost:8787/api/v1 npm run dev
+```
+
+Buka `http://localhost:3000/login/` → **Buat akun** → periksa dasbor → keluar.
+
+---
+
+## Perintah Utama
+
+```bash
+# Frontend
+npm run dev            # server pengembangan
+npm run typecheck      # pemeriksaan TypeScript ketat
+npm run build          # ekspor statis ke out/
+npm run build:dist     # build + salin ke dist/
+
+# Gateway
+npm --prefix services/gateway run typecheck
+npm --prefix services/gateway test
+
+# Layanan auth Rust
+cargo fmt    --manifest-path services/auth-rust/Cargo.toml
+cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings
+cargo build --release --manifest-path services/auth-rust/Cargo.toml
+```
+
+---
+
+## Halaman Hukum
+
+Tiga dokumen hukum statis dipublikasikan untuk verifikasi gateway pembayaran (Midtrans/QRIS):
+
+- `/terms/` — Syarat & Ketentuan: penggunaan yang dapat diterima, aktivitas terlarang, pembayaran, penangguhan, SLA, kewajiban.
+- `/refund-policy/` — Kebijakan Refund: kelayakan, pengecualian, langkah pengajuan, jendela pembayaran 3–7 hari kerja.
+- `/privacy-policy/` — Kebijakan Privasi: data yang dikumpulkan, tujuan, keamanan, pemroses pihak ketiga, hak pengguna.
+
+Ketiganya adalah Komponen Server yang dirender melalui `src/components/LegalPage.tsx`, berbagi token desain kaca/ambient situs, dan ditautkan dari footer pemasaran. Semuanya statis, sehingga bekerja dengan `output: 'export'` dan Cloudflare Pages tanpa runtime apa pun.
+
+---
+
+## API
+
+Jalur dasar: `/api/v1`
+
+| Metode | Jalur | Badan | Hasil |
+|---|---|---|---|
+| `POST` | `/auth/signup` | `{ email, name, password }` | `201` + profil + cookie sesi |
+| `POST` | `/auth/login` | `{ email, password }` | `200` + profil + cookie sesi |
+| `GET` | `/auth/me` | — | `200` profil, atau `401` |
+| `POST` | `/auth/logout` | — | `200`, cookie dihapus |
+| `GET` | `/health` | — | `200` status gateway |
+
+**Keamanan yang sudah ada**
+
+- Password di-hash dengan **Argon2id** menggunakan salt acak.
+- Database hanya menyimpan **digest SHA-256** dari token sesi — tidak pernah token itu sendiri.
+- Cookie adalah `HttpOnly`, `SameSite=Lax`, `Secure` dalam produksi, dengan masa aktif 12 jam.
+- Kesalahan login selalu generik, sehingga tidak dapat digunakan untuk mencari email yang terdaftar.
+- Validasi ukuran input, `bodyLimit` 16 KB, dan batas rate per IP.
+- Semua SQL menggunakan parameter binding (SQLx) tanpa interpolasi string.
+- Header respons `no-store`, `nosniff`, dan `X-Frame-Options: DENY`.
+
+---
+
+## Artefak Build
+
+- `dist/` — ekspor statis Next.js (HTML, potongan JS, CSS). Di-commit sehingga dapat digunakan segera.
+- Binary Rust **tidak di-commit** karena spesifik arsitektur host. Build sendiri:
+  ```bash
+  cargo build --release --manifest-path services/auth-rust/Cargo.toml
+  # output: services/auth-rust/target/release/aurvezly-auth
+  ```
+
+Cloudflare Pages dapat menyajikan `dist/` sebagai aset statis, tetapi **tidak dapat** menjalankan Hono atau Rust.
+Deploy kedua layanan tersebut secara terpisah, lalu arahkan `NEXT_PUBLIC_AUTH_API_URL` ke URL HTTPS gateway sebelum membangun ulang frontend.
+
+---
+
+## Variabel Lingkungan
+
+Lihat `.env.example`. Singkatnya:
+
+| Variabel | Digunakan oleh | Deskripsi |
+|---|---|---|
+| `DATABASE_URL` | Rust | String koneksi PostgreSQL |
+| `COOKIE_SECURE` | Rust | `true` dalam produksi (HTTPS diperlukan) |
+| `SESSION_TTL_HOURS` | Rust | Masa aktif sesi, default 12, maks 168 |
+| `AUTH_SERVICE_URL` | Gateway | URL layanan Rust internal |
+| `WEB_ORIGIN` | Gateway | Origin browser yang diizinkan |
+| `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MS` | Gateway | Batas percobaan auth |
+| `NEXT_PUBLIC_AUTH_API_URL` | Frontend | URL dasar API publik |
+
+---
+
+## VS Code
+
+Buka root repositori di VS Code. Berikut sudah disediakan:
+
+- `.vscode/extensions.json` — ekstensi yang direkomendasikan (rust-analyzer, Prettier, Tailwind, Docker)
+- `.vscode/settings.json` — format saat menyimpan, pemformat per bahasa
+- `.vscode/tasks.json` — tugas build/test/typecheck untuk setiap bagian
+- `.vscode/launch.json` — konfigurasi debug untuk Next.js, gateway, dan Rust
+
+`AGENTS.md` mendokumentasikan aturan kerja untuk agen coding (gaya kode, keamanan, disiplin commit).
+
+---
+
+## Lisensi
+
+MIT — lihat [LICENSE](LICENSE).

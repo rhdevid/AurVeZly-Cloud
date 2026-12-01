@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./site.css";
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0}

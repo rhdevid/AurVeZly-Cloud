@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aurvezly}
+      POSTGRES_USER: ${POSTGRES_USER:-aurvezly}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aurvezly} -d ${POSTGRES_DB:-aurvezly}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks: [private]
+
+  auth:
+    build:
+      context: .
+      dockerfile: services/auth-rust/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-aurvezly}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-aurvezly}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-12}
+      RUST_LOG: ${RUST_LOG:-info}
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8081"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [private]
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    restart: unless-stopped
+    environment:
+      AUTH_SERVICE_URL: http://auth:8081
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      GATEWAY_PORT: 8787
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-10}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_PORT:-8787}:8787"
+    depends_on:
+      auth: { condition: service_healthy }
+    networks: [private]
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  postgres_data:
