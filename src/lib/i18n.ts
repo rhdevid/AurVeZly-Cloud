@@ -14,7 +14,7 @@ export const LANGS: { code: Lang; label: string; short: string }[] = [
 ];
 
 /** Default language used before the visitor picks one. */
-export const DEFAULT_LANG: Lang = 'en';
+export const DEFAULT_LANG: Lang = 'id';
 
 /** localStorage key holding the visitor's language preference. */
 export const LANG_STORAGE_KEY = 'aurvezly.lang.v1';
