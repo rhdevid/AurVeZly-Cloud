@@ -20,7 +20,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
  *
  * The preference lives in localStorage so a visitor can switch language before
  * signing in, and it survives navigation between the marketing site, the auth
- * screens, and the dashboard. English is the default until a choice is stored.
+ * screens, and the dashboard. Indonesian is the default until a choice is stored.
  */
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
@@ -29,7 +29,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (stored === 'en' || stored === 'id') setLangState(stored);
+      if (stored === 'id') setLangState(stored);
     } catch {
       /* Storage can be blocked; the default language still works. */
     }
@@ -52,7 +52,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
 
   /** Looks up a key in the active catalogue and interpolates placeholders. */
   const t = useCallback(
-    (key: string, values?: Record<string, string>) => interpolate(messages[lang][key] ?? messages.en[key] ?? key, values),
+    (key: string, values?: Record<string, string>) => interpolate(messages[lang][key] ?? key, values),
     [lang],
   );
 

@@ -1124,10 +1124,10 @@
     {
       "vendor": "Other",
       "name": "3-1-flash-lite",
-      "input": 10034,
-      "output": 10034,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-26%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1135,10 +1135,10 @@
     {
       "vendor": "Other",
       "name": "3-1-flash-lite-preview",
-      "input": 8858,
-      "output": 8858,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-34%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1146,10 +1146,10 @@
     {
       "vendor": "Other",
       "name": "3-5-flash",
-      "input": 8245,
-      "output": 8245,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-39%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1157,10 +1157,10 @@
     {
       "vendor": "Other",
       "name": "3-5-flash-lite",
-      "input": 10118,
-      "output": 10118,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-25%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1168,10 +1168,10 @@
     {
       "vendor": "Other",
       "name": "3-6-flash",
-      "input": 10321,
-      "output": 10321,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-24%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1179,10 +1179,10 @@
     {
       "vendor": "Other",
       "name": "3-flash-preview",
-      "input": 8116,
-      "output": 8116,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-40%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1190,10 +1190,10 @@
     {
       "vendor": "Other",
       "name": "allam-7b",
-      "input": 8446,
-      "output": 8446,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-37%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1201,10 +1201,10 @@
     {
       "vendor": "Other",
       "name": "auto",
-      "input": 7304,
-      "output": 7304,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-46%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1212,10 +1212,10 @@
     {
       "vendor": "Other",
       "name": "beam",
-      "input": 7909,
-      "output": 7909,
+      "input": 56,
+      "output": 111,
       "old": 12000,
-      "disc": "-41%",
+      "disc": "-100%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1234,10 +1234,10 @@
     {
       "vendor": "Other",
       "name": "codestral",
-      "input": 10042,
-      "output": 10042,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-26%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1245,10 +1245,10 @@
     {
       "vendor": "Other",
       "name": "codestral-2508",
-      "input": 8395,
-      "output": 8395,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-38%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1256,10 +1256,10 @@
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash",
-      "input": 8731,
-      "output": 8731,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-35%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1267,10 +1267,10 @@
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash-1017",
-      "input": 8619,
-      "output": 8619,
+      "input": 551,
+      "output": 1102,
       "old": 12000,
-      "disc": "-36%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1278,10 +1278,10 @@
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash-1017-flex",
-      "input": 10624,
-      "output": 10624,
+      "input": 210,
+      "output": 421,
       "old": 12000,
-      "disc": "-21%",
+      "disc": "-98%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1289,10 +1289,10 @@
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-flash-vision-exp",
-      "input": 9689,
-      "output": 9689,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-28%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1300,10 +1300,10 @@
     {
       "vendor": "Other",
       "name": "dots-note",
-      "input": 8524,
-      "output": 8524,
+      "input": 56,
+      "output": 111,
       "old": 12000,
-      "disc": "-37%",
+      "disc": "-100%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1311,10 +1311,10 @@
     {
       "vendor": "Other",
       "name": "ernie-flash",
-      "input": 8252,
-      "output": 8252,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-39%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1322,10 +1322,10 @@
     {
       "vendor": "Other",
       "name": "euryale-70b",
-      "input": 9298,
-      "output": 9298,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-31%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1333,10 +1333,10 @@
     {
       "vendor": "Other",
       "name": "flash",
-      "input": 8294,
-      "output": 8294,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-39%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1344,10 +1344,10 @@
     {
       "vendor": "Other",
       "name": "flash-lite",
-      "input": 10008,
-      "output": 10008,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-26%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1355,10 +1355,10 @@
     {
       "vendor": "Other",
       "name": "flint",
-      "input": 10752,
-      "output": 10752,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-20%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1366,10 +1366,10 @@
     {
       "vendor": "Other",
       "name": "gemma-26b",
-      "input": 9340,
-      "output": 9340,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-31%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1377,10 +1377,10 @@
     {
       "vendor": "Other",
       "name": "gemma-31b",
-      "input": 7574,
-      "output": 7574,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-44%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1388,10 +1388,10 @@
     {
       "vendor": "Other",
       "name": "gemma-4-26b",
-      "input": 7153,
-      "output": 7153,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-47%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1399,10 +1399,10 @@
     {
       "vendor": "Z.ai",
       "name": "glm-4-7-flash",
-      "input": 8588,
-      "output": 8588,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-36%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1432,10 +1432,10 @@
     {
       "vendor": "Z.ai",
       "name": "glm-5.2-mod",
-      "input": 9520,
-      "output": 9520,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-29%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1443,10 +1443,10 @@
     {
       "vendor": "Z.ai",
       "name": "glm-5.3-flash-mod",
-      "input": 8376,
-      "output": 8376,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-38%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1454,10 +1454,10 @@
     {
       "vendor": "Z.ai",
       "name": "glm-flash",
-      "input": 9162,
-      "output": 9162,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-32%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1465,10 +1465,10 @@
     {
       "vendor": "Z.ai",
       "name": "glm-flash-flex",
-      "input": 10695,
-      "output": 10695,
+      "input": 186,
+      "output": 371,
       "old": 12000,
-      "disc": "-21%",
+      "disc": "-98%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1476,10 +1476,10 @@
     {
       "vendor": "Other",
       "name": "glyph",
-      "input": 9799,
-      "output": 9799,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-27%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1487,10 +1487,10 @@
     {
       "vendor": "OpenAI",
       "name": "gpt-5-4",
-      "input": 8581,
-      "output": 8581,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-36%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1498,10 +1498,10 @@
     {
       "vendor": "OpenAI",
       "name": "gpt-5-5",
-      "input": 9029,
-      "output": 9029,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1509,10 +1509,10 @@
     {
       "vendor": "OpenAI",
       "name": "gpt-5-nano",
-      "input": 9955,
-      "output": 9955,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-26%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1553,10 +1553,10 @@
     {
       "vendor": "OpenAI",
       "name": "gpt-oss-120b",
-      "input": 10824,
-      "output": 10824,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-20%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1564,10 +1564,10 @@
     {
       "vendor": "OpenAI",
       "name": "gpt-oss-20b",
-      "input": 7619,
-      "output": 7619,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-44%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1575,10 +1575,10 @@
     {
       "vendor": "OpenAI",
       "name": "gptoss-safeguard-20b",
-      "input": 9345,
-      "output": 9345,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-31%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1586,10 +1586,10 @@
     {
       "vendor": "Other",
       "name": "granite-4",
-      "input": 7541,
-      "output": 7541,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-44%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1597,10 +1597,10 @@
     {
       "vendor": "xAI",
       "name": "grok-4-6",
-      "input": 7819,
-      "output": 7819,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-42%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1619,10 +1619,10 @@
     {
       "vendor": "Moonshot",
       "name": "kimi-k2-6",
-      "input": 8813,
-      "output": 8813,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-35%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1630,10 +1630,10 @@
     {
       "vendor": "Moonshot",
       "name": "kimi-k2.8",
-      "input": 9774,
-      "output": 9774,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-28%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1641,10 +1641,10 @@
     {
       "vendor": "Other",
       "name": "laguna-xs",
-      "input": 7911,
-      "output": 7911,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-41%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1652,10 +1652,10 @@
     {
       "vendor": "Other",
       "name": "lfm-2-5",
-      "input": 8431,
-      "output": 8431,
+      "input": 56,
+      "output": 111,
       "old": 12000,
-      "disc": "-38%",
+      "disc": "-100%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1663,10 +1663,10 @@
     {
       "vendor": "Other",
       "name": "lfm-3",
-      "input": 7978,
-      "output": 7978,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-41%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1674,10 +1674,10 @@
     {
       "vendor": "Other",
       "name": "lfm-3-1-7b",
-      "input": 8798,
-      "output": 8798,
+      "input": 56,
+      "output": 111,
       "old": 12000,
-      "disc": "-35%",
+      "disc": "-100%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1685,10 +1685,10 @@
     {
       "vendor": "Meta",
       "name": "llama-3-3-70b",
-      "input": 10322,
-      "output": 10322,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-24%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1696,10 +1696,10 @@
     {
       "vendor": "Meta",
       "name": "llama-4-scout",
-      "input": 8209,
-      "output": 8209,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-39%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1707,10 +1707,10 @@
     {
       "vendor": "Other",
       "name": "manta-flash",
-      "input": 7653,
-      "output": 7653,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-43%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1718,10 +1718,10 @@
     {
       "vendor": "Other",
       "name": "manta-mini",
-      "input": 8026,
-      "output": 8026,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-41%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1729,10 +1729,10 @@
     {
       "vendor": "Other",
       "name": "mercury-3",
-      "input": 8480,
-      "output": 8480,
+      "input": 111,
+      "output": 223,
       "old": 12000,
-      "disc": "-37%",
+      "disc": "-99%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1740,10 +1740,10 @@
     {
       "vendor": "Xiaomi",
       "name": "mimo-flash",
-      "input": 9697,
-      "output": 9697,
+      "input": 186,
+      "output": 371,
       "old": 12000,
-      "disc": "-28%",
+      "disc": "-98%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1762,10 +1762,10 @@
     {
       "vendor": "Xiaomi",
       "name": "mimo-v2.5-pro",
-      "input": 10772,
-      "output": 10772,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-20%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1784,10 +1784,10 @@
     {
       "vendor": "MiniMax",
       "name": "minimax-m3-flash",
-      "input": 9345,
-      "output": 9345,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-31%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1795,10 +1795,10 @@
     {
       "vendor": "Other",
       "name": "ministral-14b",
-      "input": 10144,
-      "output": 10144,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-25%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1806,10 +1806,10 @@
     {
       "vendor": "Other",
       "name": "ministral-3b",
-      "input": 10048,
-      "output": 10048,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-26%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1817,10 +1817,10 @@
     {
       "vendor": "Other",
       "name": "ministral-8b",
-      "input": 7128,
-      "output": 7128,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-47%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1828,10 +1828,10 @@
     {
       "vendor": "Other",
       "name": "ministral-8b-2512",
-      "input": 9033,
-      "output": 9033,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1839,10 +1839,10 @@
     {
       "vendor": "Mistral",
       "name": "mistral-large-3",
-      "input": 9898,
-      "output": 9898,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-27%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1850,10 +1850,10 @@
     {
       "vendor": "Mistral",
       "name": "mistral-large-4",
-      "input": 10749,
-      "output": 10749,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-20%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1861,10 +1861,10 @@
     {
       "vendor": "Mistral",
       "name": "mistral-small-3-1",
-      "input": 9695,
-      "output": 9695,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-28%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1872,10 +1872,10 @@
     {
       "vendor": "Other",
       "name": "muse-spark",
-      "input": 7089,
-      "output": 7089,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-47%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1883,10 +1883,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-3-5-lightning",
-      "input": 8575,
-      "output": 8575,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-36%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1894,10 +1894,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-3-nano-omni",
-      "input": 7125,
-      "output": 7125,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-47%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1905,10 +1905,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-lightning",
-      "input": 10231,
-      "output": 10231,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-24%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1916,10 +1916,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-omni",
-      "input": 10764,
-      "output": 10764,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-20%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1927,10 +1927,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-super-vl",
-      "input": 9306,
-      "output": 9306,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-31%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1938,10 +1938,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-ultra",
-      "input": 10943,
-      "output": 10943,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-19%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1949,10 +1949,10 @@
     {
       "vendor": "NVIDIA",
       "name": "nemotron-vision",
-      "input": 9001,
-      "output": 9001,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1960,10 +1960,10 @@
     {
       "vendor": "Other",
       "name": "nevoria-70b",
-      "input": 9101,
-      "output": 9101,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1971,10 +1971,10 @@
     {
       "vendor": "Other",
       "name": "north-code",
-      "input": 9387,
-      "output": 9387,
+      "input": 56,
+      "output": 111,
       "old": 12000,
-      "disc": "-30%",
+      "disc": "-100%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1982,10 +1982,10 @@
     {
       "vendor": "Other",
       "name": "particle",
-      "input": 9148,
-      "output": 9148,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-32%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -1993,10 +1993,10 @@
     {
       "vendor": "Alibaba",
       "name": "qwen-27b",
-      "input": 8412,
-      "output": 8412,
+      "input": 186,
+      "output": 371,
       "old": 12000,
-      "disc": "-38%",
+      "disc": "-98%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2004,10 +2004,10 @@
     {
       "vendor": "Alibaba",
       "name": "qwen-coder-32b",
-      "input": 10463,
-      "output": 10463,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-22%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2015,10 +2015,10 @@
     {
       "vendor": "Alibaba",
       "name": "qwen-guard",
-      "input": 9712,
-      "output": 9712,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-28%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2026,10 +2026,10 @@
     {
       "vendor": "Alibaba",
       "name": "qwen3-8-27b",
-      "input": 7343,
-      "output": 7343,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-46%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2037,10 +2037,10 @@
     {
       "vendor": "Other",
       "name": "sapphira-70b",
-      "input": 7339,
-      "output": 7339,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-46%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2048,10 +2048,10 @@
     {
       "vendor": "Other",
       "name": "step-5",
-      "input": 9393,
-      "output": 9393,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-30%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2059,10 +2059,10 @@
     {
       "vendor": "Other",
       "name": "stheno-8b",
-      "input": 8579,
-      "output": 8579,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-36%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2070,10 +2070,10 @@
     {
       "vendor": "Other",
       "name": "violet-lotus-12b",
-      "input": 7229,
-      "output": 7229,
+      "input": 619,
+      "output": 619,
       "old": 12000,
-      "disc": "-46%",
+      "disc": "-95%",
       "ctx": "1 juta token",
       "old_in": 12000,
       "old_out": 13500
@@ -2171,11 +2171,11 @@
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-flash",
-      "input": 7473,
-      "output": 7473,
+      "input": 619,
+      "output": 619,
       "old_in": 11209,
       "old_out": 11209,
-      "disc": "-33%",
+      "disc": "-94%",
       "ctx": "1 juta token"
     },
     {
@@ -2191,21 +2191,21 @@
     {
       "vendor": "Z.ai",
       "name": "glm-5-3",
-      "input": 9815,
-      "output": 9815,
+      "input": 619,
+      "output": 619,
       "old_in": 14722,
       "old_out": 14722,
-      "disc": "-33%",
+      "disc": "-96%",
       "ctx": "1 juta token"
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5-3-flash",
-      "input": 10075,
-      "output": 10075,
+      "input": 458,
+      "output": 916,
       "old_in": 15112,
       "old_out": 15112,
-      "disc": "-33%",
+      "disc": "-97%",
       "ctx": "1 juta token"
     },
     {
@@ -2301,21 +2301,21 @@
     {
       "vendor": "Moonshot",
       "name": "kimi-k3",
-      "input": 10731,
-      "output": 10731,
+      "input": 619,
+      "output": 619,
       "old_in": 16096,
       "old_out": 16096,
-      "disc": "-33%",
+      "disc": "-96%",
       "ctx": "1 juta token"
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k3-1-pro",
-      "input": 8301,
-      "output": 8301,
+      "input": 619,
+      "output": 619,
       "old_in": 12451,
       "old_out": 12451,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token"
     },
     {
@@ -2331,11 +2331,11 @@
     {
       "vendor": "MiniMax",
       "name": "minimax-m3",
-      "input": 7017,
-      "output": 7017,
+      "input": 619,
+      "output": 619,
       "old_in": 10525,
       "old_out": 10525,
-      "disc": "-33%",
+      "disc": "-94%",
       "ctx": "1 juta token"
     },
     {
@@ -2351,41 +2351,41 @@
     {
       "vendor": "Z.ai",
       "name": "glm-5.2",
-      "input": 8071,
-      "output": 8071,
+      "input": 619,
+      "output": 619,
       "old_in": 12106,
       "old_out": 12106,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token"
     },
     {
       "vendor": "Other",
       "name": "mimo-v2.6-pro",
-      "input": 10558,
-      "output": 10558,
+      "input": 619,
+      "output": 619,
       "old_in": 15837,
       "old_out": 15837,
-      "disc": "-33%",
+      "disc": "-96%",
       "ctx": "1 juta token"
     },
     {
       "vendor": "OpenAI",
       "name": "gptoss-120b",
-      "input": 7067,
-      "output": 7067,
+      "input": 619,
+      "output": 619,
       "old_in": 10600,
       "old_out": 10600,
-      "disc": "-33%",
+      "disc": "-94%",
       "ctx": "1 juta token"
     },
     {
       "vendor": "OpenAI",
       "name": "gptoss-20b",
-      "input": 7527,
-      "output": 7527,
+      "input": 619,
+      "output": 619,
       "old_in": 11290,
       "old_out": 11290,
-      "disc": "-33%",
+      "disc": "-95%",
       "ctx": "1 juta token"
     },
     {

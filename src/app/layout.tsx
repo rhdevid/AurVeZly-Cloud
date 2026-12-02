@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import LanguageProvider from '@/components/LanguageProvider';
 
 export const metadata: Metadata = {
   title: { default: 'AurVeZly Cloud — VPS, Hosting & AI Gateway', template: '%s | AurVeZly Cloud' },
@@ -20,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
       </body>
     </html>
   );
