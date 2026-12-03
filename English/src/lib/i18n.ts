@@ -1,17 +1,23 @@
 /**
  * English message catalogue for AurVeZly Cloud.
- * Single language — no dropdown switcher needed because /English/ is the English site.
+ *
+ * Keeps UI copy centralized so static routes and client islands share
+ * consistent terminology and placeholder formatting.
  */
 export type Lang = 'en';
 
+/** Supported locale descriptors exposed to language-aware components. */
 export const LANGS: { code: Lang; label: string; short: string }[] = [
   { code: 'en', label: 'English', short: 'EN' },
 ];
 
+/** Default locale used on initial render before hydration reads localStorage. */
 export const DEFAULT_LANG: Lang = 'en';
 
+/** Browser storage key used to persist explicit language selections. */
 export const LANG_STORAGE_KEY = 'aurvezly.lang.v1';
 
+/** Flat key-value dictionary indexed by locale code. */
 export const messages: Record<Lang, Record<string, string>> = {
   en: {
     'nav.services': 'Services',
@@ -182,3 +188,15 @@ export const messages: Record<Lang, Record<string, string>> = {
     'legal.questionsBody': 'Email us at {email}. We reply on business days, usually within 24 hours.',
   },
 };
+
+/**
+ * Replaces `{placeholder}` tokens inside a translated string.
+ *
+ * @param text Template string containing `{key}` placeholders.
+ * @param values Optional key-value map substituted into the template.
+ * @returns Interpolated string with unmatched placeholders preserved verbatim.
+ */
+export function interpolate(text: string, values?: Record<string, string>): string {
+  if (!values) return text;
+  return text.replace(/\{(\w+)\}/g, (_match, key) => values[key] ?? `{${key}}`);
+}

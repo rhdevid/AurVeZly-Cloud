@@ -1,160 +1,111 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalContent } from '@/components/LegalPage';
 
+/** Static route metadata for the Refund Policy page. */
 export const metadata: Metadata = {
   title: 'Refund Policy',
   description:
-    'Refund terms for AurVeZly Cloud digital services: eligibility, exclusions, and processing time.',
+    'Refund policy for AurVeZly Cloud: eligibility, process, and timeline for digital service refunds.',
 };
 
-/** English copy of the Refund Policy. */
+/** Structured English Refund Policy rendered into the shared legal template. */
 const content: LegalContent = {
-  title: 'Kebijakan Pengembalian Dana',
-  summary: 'Syarat, pengecualian, dan estimasi waktu proses pengembalian dana untuk layanan digital AurVeZly Cloud.',
+  title: 'Refund Policy',
+  summary: 'Eligibility, exceptions, and refund processing timeline for AurVeZly Cloud digital services.',
   sections: [
     {
       id: 'summary',
-      title: '1. Ringkasan Kebijakan',
+      title: '1. Summary of Refund Policy',
       body: (
         <>
           <p>
-            AurVeZly Cloud menyediakan produk digital yang langsung dapat dipakai setelah pembayaran terkonfirmasi.
-            Karena sifatnya, pengembalian dana tidak berlaku otomatis untuk setiap pembelian, melainkan mengikuti
-            syarat dan pengecualian pada halaman ini.
-          </p>
-          <p>
-            Kami berkomitmen menyelesaikan setiap pengajuan secara adil. Apabila layanan gagal aktif karena gangguan
-            pada sistem kami, pengguna berhak mengajukan pengembalian dana penuh.
+            AurVeZly Cloud provides digital services that are activated immediately after payment confirmation.
+            Because digital services are consumed instantly, refunds are granted only under the conditions below.
           </p>
         </>
       ),
     },
     {
       id: 'eligibility',
-      title: '2. Syarat Pengajuan Refund',
+      title: '2. Eligibility for Refund',
       body: (
         <>
-          <p>Pengajuan pengembalian dana dapat diproses apabila memenuhi seluruh kondisi berikut:</p>
+          <p>A refund may be requested if:</p>
           <ul>
-            <li>
-              Layanan <strong>gagal aktif</strong> akibat gangguan sistem internal kami dalam <strong>24 jam</strong>{' '}
-              pertama sejak pembayaran terkonfirmasi.
-            </li>
-            <li>Pengajuan dikirim maksimal <strong>3×24 jam</strong> sejak pembayaran dilakukan.</li>
-            <li>Layanan belum digunakan secara produktif dan tidak ada pelanggaran Syarat &amp; Ketentuan.</li>
-            <li>Pengguna menyertakan bukti pembayaran yang valid (ID transaksi atau invoice).</li>
-            <li>Pengajuan berasal dari pemilik akun yang sah, dikirim melalui email resmi terdaftar.</li>
+            <li>The service failed to activate within 24 hours after payment confirmation due to an internal system issue.</li>
+            <li>You were charged twice for the same transaction.</li>
+            <li>The service does not match the description on the product page.</li>
           </ul>
           <p>
-            Apabila layanan sudah aktif dan berjalan normal, pengajuan refund dapat dipertimbangkan secara kasuistis
-            dengan potongan biaya administrasi dan biaya pemakaian yang telah berjalan.
+            Refund requests must be submitted within 7 calendar days of the original payment date.
           </p>
         </>
       ),
     },
     {
-      id: 'exclusions',
-      title: '3. Layanan yang Tidak Dapat Di-refund',
+      id: 'exceptions',
+      title: '3. Services Not Eligible for Refund',
       body: (
         <>
-          <p>Pengembalian dana <strong>tidak</strong> diberikan untuk kondisi berikut:</p>
+          <p>The following are not eligible for a refund:</p>
           <ul>
-            <li>
-              <strong>Pemakaian sumber daya:</strong> pembayaran yang sudah terpakai untuk pemakaian resource server,
-              bandwidth, atau token AI yang telah dikonsumsi.
-            </li>
-            <li>
-              <strong>Pelanggaran ketentuan:</strong> akun yang ditangguhkan atau dihentikan karena melanggar Syarat
-              &amp; Ketentuan, termasuk aktivitas ilegal dan penyalahgunaan API.
-            </li>
-            <li>
-              <strong>Kesalahan pengguna:</strong> salah memilih paket, salah sistem operasi, atau konfigurasi yang
-              tidak sesuai kebutuhan, setelah layanan aktif.
-            </li>
-            <li>
-              <strong>Ketidakcocokan perangkat lunak:</strong> aplikasi pihak ketiga yang tidak kompatibel dengan
-              layanan yang telah aktif.
-            </li>
-            <li>
-              <strong>Perpanjangan dan upgrade:</strong> pembayaran perpanjangan atau peningkatan paket yang sudah
-              diproses, kecuali terjadi kegagalan sistem.
-            </li>
-            <li>
-              <strong>Domain dan lisensi pihak ketiga:</strong> biaya yang sudah dibayarkan kepada registrar atau
-              vendor eksternal dan tidak dapat ditarik kembali.
-            </li>
+            <li>Service resources that have already been used (VPS, VDS, hosting, Minecraft server uptime, AI tokens consumed).</li>
+            <li>Accounts suspended due to a violation of the Terms of Service.</li>
+            <li>Services cancelled more than 7 days after payment.</li>
           </ul>
         </>
       ),
     },
     {
-      id: 'how-to-request',
-      title: '4. Cara Mengajukan Refund',
+      id: 'process',
+      title: '4. How to Request a Refund',
       body: (
         <>
           <p>
-            Kirim email ke <a href="mailto:rhdevofficial29@gmail.com">rhdevofficial29@gmail.com</a> dengan subjek{' '}
-            <strong>&ldquo;Pengajuan Refund — [ID Invoice]&rdquo;</strong> dan sertakan informasi berikut:
+            Send an email to <a href="mailto:rhdevofficial29@gmail.com">rhdevofficial29@gmail.com</a> with the subject
+            &ldquo;Refund Request&rdquo; and include your account email, invoice number, and reason for the request.
           </p>
-          <ul>
-            <li>Nama lengkap dan email yang terdaftar pada akun.</li>
-            <li>ID invoice atau ID transaksi payment gateway.</li>
-            <li>Tanggal dan nominal pembayaran.</li>
-            <li>Nama layanan atau paket yang dibeli.</li>
-            <li>Penjelasan singkat alasan pengajuan, disertai tangkapan layar bila relevan.</li>
-          </ul>
-          <p>
-            Pengajuan yang tidak lengkap akan kami kembalikan untuk dilengkapi. Kami akan mengirim konfirmasi
-            penerimaan pengajuan dalam 1×24 jam pada hari kerja.
-          </p>
+          <p>We will review your request within 3 business days.</p>
         </>
       ),
     },
     {
-      id: 'processing-time',
-      title: '5. Estimasi Waktu Proses',
+      id: 'timeline',
+      title: '5. Refund Processing Time',
       body: (
         <>
           <p>
-            Setelah pengajuan disetujui, dana dikembalikan dalam <strong>3–7 hari kerja</strong> ke rekening bank atau
-            e-wallet asal yang digunakan saat pembayaran.
+            Approved refunds are processed within <strong>3 to 7 business days</strong> and returned to the original
+            payment method (QRIS, e-wallet, or Virtual Account).
           </p>
-          <ul>
-            <li>Waktu proses dapat lebih lama apabila terdapat verifikasi tambahan dari payment gateway.</li>
-            <li>Pengembalian hanya dapat dikirim ke sumber pembayaran yang sama dengan transaksi asal.</li>
-            <li>
-              Biaya transfer atau biaya administrasi pihak ketiga (jika ada) dapat mengurangi nominal pengembalian.
-            </li>
-            <li>Status pengajuan diinformasikan melalui email pada setiap tahap.</li>
-          </ul>
         </>
       ),
     },
     {
       id: 'disputes',
-      title: '6. Sengketa Pembayaran',
+      title: '6. Payment Disputes',
       body: (
         <p>
-          Kami mengimbau pengguna menghubungi kami terlebih dahulu sebelum mengajukan sengketa (chargeback) kepada
-          penyedia pembayaran. Sebagian besar permasalahan dapat diselesaikan lebih cepat melalui jalur dukungan
-          resmi. Pengajuan chargeback tanpa komunikasi sebelumnya dapat mengakibatkan penangguhan akun selama proses
-          verifikasi.
+          We encourage users to contact us before filing a dispute (chargeback) with the payment provider. Most issues
+          can be resolved faster through the official support channel. A chargeback filed without prior communication
+          may result in account suspension during the verification process.
         </p>
       ),
     },
     {
       id: 'changes',
-      title: '7. Perubahan Kebijakan',
+      title: '7. Policy Changes',
       body: (
         <p>
-          Kebijakan ini dapat diperbarui sewaktu-waktu. Versi yang berlaku adalah versi terbaru yang dipublikasikan
-          pada halaman ini. Perubahan tidak berlaku surut terhadap pengajuan yang telah disetujui sebelumnya.
+          This policy may be updated at any time. The applicable version is the latest one published on this page.
+          Changes do not apply retroactively to requests already approved.
         </p>
       ),
     },
   ],
 };
 
+/** Static Refund Policy page component. */
 export default function RefundPolicyPage() {
   return <LegalPage content={content} updated="November 2026" />;
 }

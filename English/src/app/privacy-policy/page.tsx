@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalContent } from '@/components/LegalPage';
 
+/** Static route metadata for the Privacy Policy page. */
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'How AurVeZly Cloud collects, uses, and protects personal data of cloud and AI service users.',
 };
 
+/** Structured English Privacy Policy rendered into the shared legal template. */
 const content: LegalContent = {
   title: 'Privacy Policy',
   summary: 'Data we collect, how we use it, and your rights over personal data.',
@@ -93,7 +95,7 @@ const content: LegalContent = {
       body: (
         <>
           <p>
-            You may request access to, correction of, or deletion of your personal data at any time by emailing
+            You may request access to, correction of, or deletion of your personal data at any time by emailing{' '}
             <a href="mailto:rhdevofficial29@gmail.com">rhdevofficial29@gmail.com</a>.
           </p>
         </>
@@ -139,6 +141,7 @@ const content: LegalContent = {
   ],
 };
 
+/** Static Privacy Policy page component. */
 export default function PrivacyPolicyPage() {
   return <LegalPage content={content} updated="November 2026" />;
 }

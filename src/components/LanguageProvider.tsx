@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEFAULT_LANG, LANG_STORAGE_KEY, interpolate, messages, type Lang } from '@/lib/i18n';
 
-/** Shape of the language context consumed by every client component. */
+/** Shape of the language context consumed by client components. */
 type LanguageContextValue = {
   /** Active language code. */
   lang: Lang;
@@ -16,11 +16,11 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 /**
- * Provides the active language to the whole client tree.
+ * Provides the active language to the client component tree.
  *
- * The preference lives in localStorage so a visitor can switch language before
- * signing in, and it survives navigation between the marketing site, the auth
- * screens, and the dashboard. Indonesian is the default until a choice is stored.
+ * The preference lives in localStorage so a visitor can retain their selection
+ * across navigation between the storefront, auth screens, and dashboard.
+ * English is the default until a stored preference overrides it.
  */
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
@@ -29,7 +29,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (stored === 'id') setLangState(stored);
+      if (stored === 'en') setLangState(stored);
     } catch {
       /* Storage can be blocked; the default language still works. */
     }
@@ -40,7 +40,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     document.documentElement.lang = lang;
   }, [lang]);
 
-  /** Persists the new language and updates the context value. */
+  /** Persists the selected language and updates the React context value. */
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     try {
@@ -61,7 +61,11 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
-/** Reads the language context; throws when used outside the provider. */
+/**
+ * Reads the active language context.
+ *
+ * @throws Error when invoked outside a mounted {@link LanguageProvider}.
+ */
 export function useLanguage(): LanguageContextValue {
   const context = useContext(LanguageContext);
   if (!context) throw new Error('useLanguage must be used inside LanguageProvider');

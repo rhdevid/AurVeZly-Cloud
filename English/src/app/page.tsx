@@ -1,2 +1,6 @@
 import HomeClient from '@/components/HomeClient';
-export default function HomePage() { return <HomeClient />; }
+
+/** Static marketing storefront entry route (`/`). */
+export default function HomePage() {
+  return <HomeClient />;
+}

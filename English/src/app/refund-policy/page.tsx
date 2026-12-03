@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalContent } from '@/components/LegalPage';
 
+/** Static route metadata for the Refund Policy page. */
 export const metadata: Metadata = {
   title: 'Refund Policy',
   description:
     'Refund policy for AurVeZly Cloud: eligibility, process, and timeline for digital service refunds.',
 };
 
+/** Structured English Refund Policy rendered into the shared legal template. */
 const content: LegalContent = {
   title: 'Refund Policy',
   summary: 'Eligibility, exceptions, and refund processing timeline for AurVeZly Cloud digital services.',
@@ -61,7 +63,7 @@ const content: LegalContent = {
         <>
           <p>
             Send an email to <a href="mailto:rhdevofficial29@gmail.com">rhdevofficial29@gmail.com</a> with the subject
-            "Refund Request" and include your account email, invoice number, and reason for the request.
+            &ldquo;Refund Request&rdquo; and include your account email, invoice number, and reason for the request.
           </p>
           <p>We will review your request within 3 business days.</p>
         </>
@@ -103,6 +105,7 @@ const content: LegalContent = {
   ],
 };
 
+/** Static Refund Policy page component. */
 export default function RefundPolicyPage() {
   return <LegalPage content={content} updated="November 2026" />;
 }

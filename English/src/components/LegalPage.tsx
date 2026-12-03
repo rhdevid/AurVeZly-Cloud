@@ -2,12 +2,14 @@
 
 import type { ReactNode } from 'react';
 
+/** Single numbered section rendered inside a static legal document. */
 export type LegalSection = {
   id: string;
   title: string;
   body: ReactNode;
 };
 
+/** Full document payload consumed by {@link LegalPage}. */
 export type LegalContent = {
   title: string;
   summary: string;
@@ -19,21 +21,32 @@ type LegalPageProps = {
   updated: string;
 };
 
+/**
+ * Shared legal document shell with sticky table of contents, breadcrumb trail,
+ * and consistent storefront chrome.
+ */
 export default function LegalPage({ content, updated }: LegalPageProps) {
   return (
     <>
-      <div className="ambient" aria-hidden="true"><span className="a1" /><span className="a2" /></div>
+      <div className="ambient" aria-hidden="true">
+        <span className="a1" />
+        <span className="a2" />
+      </div>
 
       <header className="topbar">
         <div className="shell nav-row">
-          <a className="brand" href="/">AurVeZly<span>Cloud</span></a>
+          <a className="brand" href="/">
+            AurVeZly<span>Cloud</span>
+          </a>
           <nav className="nav-links" aria-label="Primary">
             <a href="/#services">Services</a>
             <a href="/#ai">AI Gateway</a>
             <a href="/login/">Sign in</a>
           </nav>
           <div className="nav-actions">
-            <a className="button glass-button small" href="/">Back to home</a>
+            <a className="button glass-button small" href="/">
+              Back to home
+            </a>
           </div>
         </div>
       </header>
@@ -41,7 +54,9 @@ export default function LegalPage({ content, updated }: LegalPageProps) {
       <main className="legal-shell">
         <div className="shell">
           <nav className="legal-crumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a><span aria-hidden="true">/</span><span>{content.title}</span>
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>{content.title}</span>
           </nav>
 
           <div className="legal-layout">
@@ -74,7 +89,9 @@ export default function LegalPage({ content, updated }: LegalPageProps) {
               <p className="legal-toc-title">Table of contents</p>
               <ol>
                 {content.sections.map((section) => (
-                  <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>
+                  <li key={section.id}>
+                    <a href={`#${section.id}`}>{section.title}</a>
+                  </li>
                 ))}
               </ol>
             </aside>
@@ -85,7 +102,9 @@ export default function LegalPage({ content, updated }: LegalPageProps) {
       <footer className="footer">
         <div className="shell footer-row">
           <div>
-            <a className="brand" href="/">AurVeZly<span>Cloud</span></a>
+            <a className="brand" href="/">
+              AurVeZly<span>Cloud</span>
+            </a>
             <p>Cloud infrastructure for projects that keep moving.</p>
           </div>
           <div className="footer-links">

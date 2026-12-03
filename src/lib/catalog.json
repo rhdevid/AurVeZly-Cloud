@@ -5,7 +5,7 @@
       "plans": [
         {
           "name": "VPS 2C / 4G",
-          "price": 120000,
+          "price": 7.5,
           "tag": "Starter",
           "specs": [
             [
@@ -25,7 +25,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -33,7 +33,7 @@
         },
         {
           "name": "VPS 4C / 8G",
-          "price": 165000,
+          "price": 10.31,
           "tag": "Most popular",
           "featured": true,
           "specs": [
@@ -54,7 +54,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -62,7 +62,7 @@
         },
         {
           "name": "VPS 6C / 16G",
-          "price": 199000,
+          "price": 12.44,
           "tag": "Popular",
           "specs": [
             [
@@ -82,7 +82,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -90,7 +90,7 @@
         },
         {
           "name": "VPS 8C / 32G",
-          "price": 245000,
+          "price": 15.31,
           "tag": "Scale",
           "specs": [
             [
@@ -110,7 +110,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -118,7 +118,7 @@
         },
         {
           "name": "VPS 16C / 32G",
-          "price": 299000,
+          "price": 18.69,
           "tag": "Power",
           "specs": [
             [
@@ -138,7 +138,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -146,7 +146,7 @@
         },
         {
           "name": "VPS 16C / 64G",
-          "price": 359000,
+          "price": 22.44,
           "tag": "Power+",
           "specs": [
             [
@@ -166,7 +166,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -174,7 +174,7 @@
         },
         {
           "name": "VPS 32C / 64G",
-          "price": 445000,
+          "price": 27.81,
           "tag": "Enterprise",
           "specs": [
             [
@@ -194,7 +194,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -202,7 +202,7 @@
         },
         {
           "name": "VPS 32C / 128G",
-          "price": 579000,
+          "price": 36.19,
           "tag": "Enterprise+",
           "specs": [
             [
@@ -222,7 +222,7 @@
               "Unlimited"
             ],
             [
-              "IP Public",
+              "Public IP",
               "1 IPv4"
             ]
           ],
@@ -235,7 +235,7 @@
       "plans": [
         {
           "name": "Hosting Lite",
-          "price": 30000,
+          "price": 1.88,
           "tag": "Starter",
           "specs": [
             [
@@ -247,7 +247,7 @@
               "10 GB SSD"
             ],
             [
-              "Email Bisnis",
+              "Business Email",
               "5"
             ],
             [
@@ -255,15 +255,15 @@
               "2"
             ],
             [
-              "SSL Gratis",
-              "Selamanya"
+              "Free SSL",
+              "Lifetime"
             ]
           ],
           "note": "Suited to personal websites and portfolios."
         },
         {
           "name": "Hosting Pro",
-          "price": 49000,
+          "price": 3.06,
           "tag": "Most popular",
           "featured": true,
           "specs": [
@@ -276,7 +276,7 @@
               "50 GB SSD"
             ],
             [
-              "Email Bisnis",
+              "Business Email",
               "25"
             ],
             [
@@ -284,15 +284,15 @@
               "10"
             ],
             [
-              "SSL Gratis",
-              "Selamanya"
+              "Free SSL",
+              "Lifetime"
             ]
           ],
           "note": "For small businesses and active blogs."
         },
         {
           "name": "Hosting Business",
-          "price": 99000,
+          "price": 6.19,
           "tag": "Scale",
           "specs": [
             [
@@ -304,7 +304,7 @@
               "150 GB SSD"
             ],
             [
-              "Email Bisnis",
+              "Business Email",
               "Unlimited"
             ],
             [
@@ -312,8 +312,8 @@
               "Unlimited"
             ],
             [
-              "SSL Gratis",
-              "Selamanya"
+              "Free SSL",
+              "Lifetime"
             ]
           ],
           "note": "For agencies and online stores."
@@ -325,7 +325,7 @@
       "plans": [
         {
           "name": "MC Starter",
-          "price": 30000,
+          "price": 1.88,
           "tag": "Starter",
           "specs": [
             [
@@ -337,7 +337,7 @@
               "2 core"
             ],
             [
-              "Slot Player",
+              "Player Slots",
               "10"
             ],
             [
@@ -345,7 +345,7 @@
               "20 GB SSD"
             ],
             [
-              "Versi",
+              "Version",
               "Java & Bedrock"
             ]
           ],
@@ -353,7 +353,7 @@
         },
         {
           "name": "MC Pro",
-          "price": 65000,
+          "price": 4.06,
           "tag": "Most popular",
           "featured": true,
           "specs": [
@@ -366,7 +366,7 @@
               "4 core"
             ],
             [
-              "Slot Player",
+              "Player Slots",
               "30"
             ],
             [
@@ -374,7 +374,7 @@
               "40 GB SSD"
             ],
             [
-              "Versi",
+              "Version",
               "Java & Bedrock"
             ]
           ],
@@ -382,7 +382,7 @@
         },
         {
           "name": "MC Extreme",
-          "price": 130000,
+          "price": 8.13,
           "tag": "Scale",
           "specs": [
             [
@@ -394,7 +394,7 @@
               "6 core"
             ],
             [
-              "Slot Player",
+              "Player Slots",
               "100"
             ],
             [
@@ -402,7 +402,7 @@
               "80 GB SSD"
             ],
             [
-              "Versi",
+              "Version",
               "Java & Bedrock"
             ]
           ],
@@ -415,8 +415,8 @@
       "plans": [
         {
           "name": "VDS Power Plus",
-          "price": 1750000,
-          "old": 2900000,
+          "price": 109.38,
+          "old": 181.25,
           "tag": "40% off",
           "specs": [
             [
@@ -444,8 +444,8 @@
         },
         {
           "name": "VDS Power Pro",
-          "price": 2050000,
-          "old": 3400000,
+          "price": 128.13,
+          "old": 212.5,
           "tag": "40% off",
           "featured": true,
           "specs": [
@@ -474,8 +474,8 @@
         },
         {
           "name": "VDS Power Premium",
-          "price": 2450000,
-          "old": 4100000,
+          "price": 153.13,
+          "old": 256.25,
           "tag": "40% off",
           "specs": [
             [
@@ -503,8 +503,8 @@
         },
         {
           "name": "VDS Power Ultra",
-          "price": 2900000,
-          "old": 4850000,
+          "price": 181.25,
+          "old": 303.13,
           "tag": "40% off",
           "specs": [
             [
@@ -532,8 +532,8 @@
         },
         {
           "name": "VDS Power Premium+",
-          "price": 4100000,
-          "old": 6800000,
+          "price": 256.25,
+          "old": 425,
           "tag": "40% off",
           "specs": [
             [
@@ -561,8 +561,8 @@
         },
         {
           "name": "VDS Power Advanced",
-          "price": 5500000,
-          "old": 9150000,
+          "price": 343.75,
+          "old": 571.88,
           "tag": "40% off",
           "specs": [
             [
@@ -590,8 +590,8 @@
         },
         {
           "name": "VDS Power Turbo",
-          "price": 7600000,
-          "old": 12650000,
+          "price": 475,
+          "old": 790.63,
           "tag": "40% off",
           "specs": [
             [
@@ -624,12 +624,12 @@
       "plans": [
         {
           "name": "Token Starter",
-          "price": 30000,
+          "price": 1.88,
           "tag": "5M tokens",
           "specs": [
             [
               "Token",
-              "5 Juta"
+              "5 Million"
             ],
             [
               "API Key",
@@ -652,13 +652,13 @@
         },
         {
           "name": "Token Pro",
-          "price": 120000,
+          "price": 7.5,
           "tag": "Most popular",
           "featured": true,
           "specs": [
             [
               "Token",
-              "25 Juta"
+              "25 Million"
             ],
             [
               "API Key",
@@ -681,12 +681,12 @@
         },
         {
           "name": "Token Business",
-          "price": 420000,
+          "price": 26.25,
           "tag": "Scale",
           "specs": [
             [
               "Token",
-              "100 Juta"
+              "100 Million"
             ],
             [
               "API Key",
@@ -714,1719 +714,1719 @@
     {
       "vendor": "Anthropic",
       "name": "Claude Fable 5",
-      "input": 100800,
-      "output": 504000,
-      "old_in": 151200,
-      "old_out": 756000,
+      "input": 6.3,
+      "output": 31.5,
+      "old_in": 9.45,
+      "old_out": 47.25,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Fable 5.1",
-      "input": 60500,
-      "output": 252000,
-      "old_in": 90750,
-      "old_out": 378000,
+      "input": 3.78,
+      "output": 15.75,
+      "old_in": 5.67,
+      "old_out": 23.62,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Fable 5.2",
-      "input": 60500,
-      "output": 241900,
-      "old_in": 90750,
-      "old_out": 362850,
+      "input": 3.78,
+      "output": 15.12,
+      "old_in": 5.67,
+      "old_out": 22.68,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Opus 4.6",
-      "input": 50400,
-      "output": 252000,
-      "old_in": 75600,
-      "old_out": 378000,
+      "input": 3.15,
+      "output": 15.75,
+      "old_in": 4.72,
+      "old_out": 23.62,
       "disc": "-33%",
-      "ctx": "263 ribu token"
+      "ctx": "263K tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Opus 4.7",
-      "input": 50400,
-      "output": 252000,
-      "old_in": 75600,
-      "old_out": 378000,
+      "input": 3.15,
+      "output": 15.75,
+      "old_in": 4.72,
+      "old_out": 23.62,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Opus 4.8",
-      "input": 50400,
-      "output": 252000,
-      "old_in": 75600,
-      "old_out": 378000,
+      "input": 3.15,
+      "output": 15.75,
+      "old_in": 4.72,
+      "old_out": 23.62,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Opus 5",
-      "input": 50400,
-      "output": 252000,
-      "old_in": 75600,
-      "old_out": 378000,
+      "input": 3.15,
+      "output": 15.75,
+      "old_in": 4.72,
+      "old_out": 23.62,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Opus 5.5",
-      "input": 40300,
-      "output": 161300,
-      "old_in": 60450,
-      "old_out": 241950,
+      "input": 2.52,
+      "output": 10.08,
+      "old_in": 3.78,
+      "old_out": 15.12,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Sonnet 4.6",
-      "input": 30200,
-      "output": 80600,
-      "old_in": 45300,
-      "old_out": 120900,
+      "input": 1.89,
+      "output": 5.04,
+      "old_in": 2.83,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Sonnet 5",
-      "input": 20200,
-      "output": 100800,
-      "old_in": 30300,
-      "old_out": 151200,
+      "input": 1.26,
+      "output": 6.3,
+      "old_in": 1.89,
+      "old_out": 9.45,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Sonnet 5.5",
-      "input": 20200,
-      "output": 80600,
-      "old_in": 30300,
-      "old_out": 120900,
+      "input": 1.26,
+      "output": 5.04,
+      "old_in": 1.89,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "Claude Haiku 5.5",
-      "input": 8000,
-      "output": 4000,
-      "old_in": 12000,
-      "old_out": 6000,
+      "input": 0.5,
+      "output": 0.25,
+      "old_in": 0.75,
+      "old_out": 0.38,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-5.6 Luna",
-      "input": 8000,
-      "output": 10100,
-      "old_in": 12000,
-      "old_out": 15150,
+      "input": 0.5,
+      "output": 0.63,
+      "old_in": 0.75,
+      "old_out": 0.95,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-5.6 Sol",
-      "input": 12100,
-      "output": 80600,
-      "old_in": 18150,
-      "old_out": 120900,
+      "input": 0.76,
+      "output": 5.04,
+      "old_in": 1.13,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-5.6 Terra",
-      "input": 6000,
-      "output": 40300,
-      "old_in": 9000,
-      "old_out": 60450,
+      "input": 0.38,
+      "output": 2.52,
+      "old_in": 0.56,
+      "old_out": 3.78,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-6 Astra",
-      "input": 80600,
-      "output": 403200,
-      "old_in": 120900,
-      "old_out": 604800,
+      "input": 5.04,
+      "output": 25.2,
+      "old_in": 7.56,
+      "old_out": 37.8,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-6 Luna",
-      "input": 8000,
-      "output": 4000,
-      "old_in": 12000,
-      "old_out": 6000,
+      "input": 0.5,
+      "output": 0.25,
+      "old_in": 0.75,
+      "old_out": 0.38,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-6 Sol",
-      "input": 16100,
-      "output": 60500,
-      "old_in": 24150,
-      "old_out": 90750,
+      "input": 1.01,
+      "output": 3.78,
+      "old_in": 1.51,
+      "old_out": 5.67,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "GPT-6.1 Sol",
-      "input": 20200,
-      "output": 80600,
-      "old_in": 30300,
-      "old_out": 120900,
+      "input": 1.26,
+      "output": 5.04,
+      "old_in": 1.89,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "DeepSeek V4 Flash",
-      "input": 8000,
-      "output": 2000,
-      "old_in": 12000,
-      "old_out": 3000,
+      "input": 0.5,
+      "output": 0.12,
+      "old_in": 0.75,
+      "old_out": 0.19,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "DeepSeek V4 Pro",
-      "input": 6000,
-      "output": 12100,
-      "old_in": 9000,
-      "old_out": 18150,
+      "input": 0.38,
+      "output": 0.76,
+      "old_in": 0.56,
+      "old_out": 1.13,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "DeepSeek V4.1 Flash",
-      "input": 8000,
-      "output": 6000,
-      "old_in": 12000,
-      "old_out": 9000,
+      "input": 0.5,
+      "output": 0.38,
+      "old_in": 0.75,
+      "old_out": 0.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "DeepSeek V4.1 Flash 1017",
-      "input": 2000,
-      "output": 7500,
-      "old_in": 3000,
-      "old_out": 11250,
+      "input": 0.12,
+      "output": 0.47,
+      "old_in": 0.19,
+      "old_out": 0.7,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Google",
       "name": "Gemini 3.7 Flash High",
-      "input": 4500,
-      "output": 22700,
-      "old_in": 6750,
-      "old_out": 34050,
+      "input": 0.28,
+      "output": 1.42,
+      "old_in": 0.42,
+      "old_out": 2.13,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Google",
       "name": "Gemini 3.8 Flash",
-      "input": 10100,
-      "output": 20200,
-      "old_in": 15150,
-      "old_out": 30300,
+      "input": 0.63,
+      "output": 1.26,
+      "old_in": 0.95,
+      "old_out": 1.89,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Google",
       "name": "Gemini 4 Argon",
-      "input": 20200,
-      "output": 100800,
-      "old_in": 30300,
-      "old_out": 151200,
+      "input": 1.26,
+      "output": 6.3,
+      "old_in": 1.89,
+      "old_out": 9.45,
       "disc": "-33%",
-      "ctx": "1,049 juta token"
+      "ctx": "1.05M tokens"
     },
     {
       "vendor": "Google",
       "name": "Gemini 4 Hydrogen",
-      "input": 15100,
-      "output": 75600,
-      "old_in": 22650,
-      "old_out": 113400,
+      "input": 0.94,
+      "output": 4.72,
+      "old_in": 1.42,
+      "old_out": 7.09,
       "disc": "-33%",
-      "ctx": "1,049 juta token"
+      "ctx": "1.05M tokens"
     },
     {
       "vendor": "Google",
       "name": "Gemini 4 Neon",
-      "input": 30200,
-      "output": 151200,
-      "old_in": 45300,
-      "old_out": 226800,
+      "input": 1.89,
+      "output": 9.45,
+      "old_in": 2.83,
+      "old_out": 14.18,
       "disc": "-33%",
-      "ctx": "1,049 juta token"
+      "ctx": "1.05M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "Kimi K2.7 Code",
-      "input": 7700,
-      "output": 32300,
-      "old_in": 11550,
-      "old_out": 48450,
+      "input": 0.48,
+      "output": 2.02,
+      "old_in": 0.72,
+      "old_out": 3.03,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "Kimi K3",
-      "input": 20200,
-      "output": 80600,
-      "old_in": 30300,
-      "old_out": 120900,
+      "input": 1.26,
+      "output": 5.04,
+      "old_in": 1.89,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "Kimi K3.1 Pro",
-      "input": 8100,
-      "output": 80600,
-      "old_in": 12150,
-      "old_out": 120900,
+      "input": 0.51,
+      "output": 5.04,
+      "old_in": 0.76,
+      "old_out": 7.56,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "GLM-5.3",
-      "input": 11300,
-      "output": 35500,
-      "old_in": 16950,
-      "old_out": 53250,
+      "input": 0.71,
+      "output": 2.22,
+      "old_in": 1.06,
+      "old_out": 3.33,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "GLM-5.4",
-      "input": 14100,
-      "output": 44400,
-      "old_in": 21150,
-      "old_out": 66600,
+      "input": 0.88,
+      "output": 2.77,
+      "old_in": 1.32,
+      "old_out": 4.16,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "GLM-5.3 Flash",
-      "input": 8000,
-      "output": 5000,
-      "old_in": 12000,
-      "old_out": 7500,
+      "input": 0.5,
+      "output": 0.31,
+      "old_in": 0.75,
+      "old_out": 0.47,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Alibaba",
       "name": "Qwen3.8 Max",
-      "input": 4000,
-      "output": 12100,
-      "old_in": 6000,
-      "old_out": 18150,
+      "input": 0.25,
+      "output": 0.76,
+      "old_in": 0.38,
+      "old_out": 1.13,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Alibaba",
       "name": "Qwen4 Max",
-      "input": 8100,
-      "output": 20200,
-      "old_in": 12150,
-      "old_out": 30300,
+      "input": 0.51,
+      "output": 1.26,
+      "old_in": 0.76,
+      "old_out": 1.89,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "MiniMax",
       "name": "MiniMax M3",
-      "input": 2000,
-      "output": 4000,
-      "old_in": 3000,
-      "old_out": 6000,
+      "input": 0.12,
+      "output": 0.25,
+      "old_in": 0.19,
+      "old_out": 0.38,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "MiniMax",
       "name": "MiniMax M3.1 Flash",
-      "input": 8000,
-      "output": 12100,
-      "old_in": 12000,
-      "old_out": 18150,
+      "input": 0.5,
+      "output": 0.76,
+      "old_in": 0.75,
+      "old_out": 1.13,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Xiaomi",
       "name": "MiMo V2.6 Pro",
-      "input": 4000,
-      "output": 8100,
-      "old_in": 6000,
-      "old_out": 12150,
+      "input": 0.25,
+      "output": 0.51,
+      "old_in": 0.38,
+      "old_out": 0.76,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Tencent",
       "name": "Hy4 Preview",
-      "input": 6000,
-      "output": 20200,
-      "old_in": 9000,
-      "old_out": 30300,
+      "input": 0.38,
+      "output": 1.26,
+      "old_in": 0.56,
+      "old_out": 1.89,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "xAI",
       "name": "Grok 4.7",
-      "input": 20200,
-      "output": 40300,
-      "old_in": 30300,
-      "old_out": 60450,
+      "input": 1.26,
+      "output": 2.52,
+      "old_in": 1.89,
+      "old_out": 3.78,
       "disc": "-33%",
-      "ctx": "500 ribu token"
+      "ctx": "500K tokens"
     },
     {
       "vendor": "Other",
       "name": "3-1-flash-lite",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "3-1-flash-lite-preview",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "3-5-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "3-5-flash-lite",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "3-6-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "3-flash-preview",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "allam-7b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "auto",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "beam",
-      "input": 56,
-      "output": 111,
-      "old": 12000,
+      "input": 0,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-100%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Anthropic",
       "name": "claude-haiku-4-5",
-      "input": 10520,
-      "output": 52601,
-      "old": 15780,
+      "input": 0.66,
+      "output": 3.29,
+      "old": 0.99,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 15780,
-      "old_out": 78902
+      "ctx": "1M tokens",
+      "old_in": 0.99,
+      "old_out": 4.93
     },
     {
       "vendor": "Other",
       "name": "codestral",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "codestral-2508",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash-1017",
-      "input": 551,
-      "output": 1102,
-      "old": 12000,
-      "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "input": 0.03,
+      "output": 0.07,
+      "old": 0.75,
+      "disc": "-96%",
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-flash-1017-flex",
-      "input": 210,
-      "output": 421,
-      "old": 12000,
-      "disc": "-98%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "input": 0.01,
+      "output": 0.03,
+      "old": 0.75,
+      "disc": "-99%",
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-flash-vision-exp",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "dots-note",
-      "input": 56,
-      "output": 111,
-      "old": 12000,
+      "input": 0,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-100%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "ernie-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "euryale-70b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "flash-lite",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "flint",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "gemma-26b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "gemma-31b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "gemma-4-26b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Z.ai",
       "name": "glm-4-7-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5-2",
-      "input": 9283,
-      "output": 9283,
-      "old": 13924,
+      "input": 0.58,
+      "output": 0.58,
+      "old": 0.87,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 13924,
-      "old_out": 13924
+      "ctx": "1M tokens",
+      "old_in": 0.87,
+      "old_out": 0.87
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5-3-flashx",
-      "input": 9283,
-      "output": 9283,
-      "old": 13924,
+      "input": 0.58,
+      "output": 0.58,
+      "old": 0.87,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 13924,
-      "old_out": 13924
+      "ctx": "1M tokens",
+      "old_in": 0.87,
+      "old_out": 0.87
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5.2-mod",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5.3-flash-mod",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Z.ai",
       "name": "glm-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Z.ai",
       "name": "glm-flash-flex",
-      "input": 186,
-      "output": 371,
-      "old": 12000,
-      "disc": "-98%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "input": 0.01,
+      "output": 0.02,
+      "old": 0.75,
+      "disc": "-99%",
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "glyph",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-4",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-5",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-nano",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-1-terra",
-      "input": 5363,
-      "output": 5792,
-      "old": 8045,
-      "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 8044,
-      "old_out": 8688
+      "input": 0.34,
+      "output": 0.36,
+      "old": 0.5,
+      "disc": "-32%",
+      "ctx": "1M tokens",
+      "old_in": 0.5,
+      "old_out": 0.54
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-2-astra",
-      "input": 11552,
-      "output": 13515,
-      "old": 17328,
+      "input": 0.72,
+      "output": 0.84,
+      "old": 1.08,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 17328,
-      "old_out": 20272
+      "ctx": "1M tokens",
+      "old_in": 1.08,
+      "old_out": 1.27
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-2-sol",
-      "input": 6498,
-      "output": 8973,
-      "old": 9747,
+      "input": 0.41,
+      "output": 0.56,
+      "old": 0.61,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 9747,
-      "old_out": 13460
+      "ctx": "1M tokens",
+      "old_in": 0.61,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-oss-120b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-oss-20b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "OpenAI",
       "name": "gptoss-safeguard-20b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "granite-4",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "xAI",
       "name": "grok-4-6",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Tencent",
       "name": "hy3-preview",
-      "input": 4641,
-      "output": 4641,
-      "old": 6962,
-      "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 6962,
-      "old_out": 6962
+      "input": 0.29,
+      "output": 0.29,
+      "old": 0.44,
+      "disc": "-34%",
+      "ctx": "1M tokens",
+      "old_in": 0.44,
+      "old_out": 0.44
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k2-6",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k2.8",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "laguna-xs",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "lfm-2-5",
-      "input": 56,
-      "output": 111,
-      "old": 12000,
+      "input": 0,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-100%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "lfm-3",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "lfm-3-1-7b",
-      "input": 56,
-      "output": 111,
-      "old": 12000,
+      "input": 0,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-100%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Meta",
       "name": "llama-3-3-70b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Meta",
       "name": "llama-4-scout",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "manta-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "manta-mini",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "mercury-3",
-      "input": 111,
-      "output": 223,
-      "old": 12000,
+      "input": 0.01,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-99%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Xiaomi",
       "name": "mimo-flash",
-      "input": 186,
-      "output": 371,
-      "old": 12000,
-      "disc": "-98%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "input": 0.01,
+      "output": 0.02,
+      "old": 0.75,
+      "disc": "-99%",
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Xiaomi",
       "name": "mimo-v2-6-flash",
-      "input": 4951,
-      "output": 4951,
-      "old": 7426,
+      "input": 0.31,
+      "output": 0.31,
+      "old": 0.46,
       "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 7426,
-      "old_out": 7426
+      "ctx": "1M tokens",
+      "old_in": 0.46,
+      "old_out": 0.46
     },
     {
       "vendor": "Xiaomi",
       "name": "mimo-v2.5-pro",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "MiniMax",
       "name": "minimax-m2-7",
-      "input": 3094,
-      "output": 4641,
-      "old": 4641,
-      "disc": "-33%",
-      "ctx": "1 juta token",
-      "old_in": 4641,
-      "old_out": 6962
+      "input": 0.19,
+      "output": 0.29,
+      "old": 0.29,
+      "disc": "-34%",
+      "ctx": "1M tokens",
+      "old_in": 0.29,
+      "old_out": 0.44
     },
     {
       "vendor": "MiniMax",
       "name": "minimax-m3-flash",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "ministral-14b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "ministral-3b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "ministral-8b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "ministral-8b-2512",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Mistral",
       "name": "mistral-large-3",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Mistral",
       "name": "mistral-large-4",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Mistral",
       "name": "mistral-small-3-1",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "muse-spark",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-3-5-lightning",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-3-nano-omni",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-lightning",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-omni",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-super-vl",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-ultra",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "NVIDIA",
       "name": "nemotron-vision",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "nevoria-70b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "north-code",
-      "input": 56,
-      "output": 111,
-      "old": 12000,
+      "input": 0,
+      "output": 0.01,
+      "old": 0.75,
       "disc": "-100%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "particle",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Alibaba",
       "name": "qwen-27b",
-      "input": 186,
-      "output": 371,
-      "old": 12000,
-      "disc": "-98%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "input": 0.01,
+      "output": 0.02,
+      "old": 0.75,
+      "disc": "-99%",
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Alibaba",
       "name": "qwen-coder-32b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Alibaba",
       "name": "qwen-guard",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Alibaba",
       "name": "qwen3-8-27b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "sapphira-70b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "step-5",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "stheno-8b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Other",
       "name": "violet-lotus-12b",
-      "input": 619,
-      "output": 619,
-      "old": 12000,
+      "input": 0.04,
+      "output": 0.04,
+      "old": 0.75,
       "disc": "-95%",
-      "ctx": "1 juta token",
-      "old_in": 12000,
-      "old_out": 13500
+      "ctx": "1M tokens",
+      "old_in": 0.75,
+      "old_out": 0.84
     },
     {
       "vendor": "Anthropic",
       "name": "claude-fable-5-1",
-      "input": 22588,
-      "output": 24135,
-      "old_in": 33882,
-      "old_out": 36202,
+      "input": 1.41,
+      "output": 1.51,
+      "old_in": 2.12,
+      "old_out": 2.26,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-fable-5-2",
-      "input": 35274,
-      "output": 35274,
-      "old_in": 52911,
-      "old_out": 52911,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 2.2,
+      "output": 2.2,
+      "old_in": 3.31,
+      "old_out": 3.31,
+      "disc": "-34%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-haiku-5-5",
-      "input": 11139,
-      "output": 11758,
-      "old_in": 16708,
-      "old_out": 17637,
+      "input": 0.7,
+      "output": 0.73,
+      "old_in": 1.04,
+      "old_out": 1.1,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-opus-4-8",
-      "input": 14852,
-      "output": 74261,
-      "old_in": 22278,
-      "old_out": 111391,
+      "input": 0.93,
+      "output": 4.64,
+      "old_in": 1.39,
+      "old_out": 6.96,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-opus-5",
-      "input": 15780,
-      "output": 17018,
-      "old_in": 23670,
-      "old_out": 25527,
+      "input": 0.99,
+      "output": 1.06,
+      "old_in": 1.48,
+      "old_out": 1.6,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-opus-5-5",
-      "input": 16709,
-      "output": 17946,
-      "old_in": 25063,
-      "old_out": 26919,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 1.04,
+      "output": 1.12,
+      "old_in": 1.57,
+      "old_out": 1.68,
+      "disc": "-34%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-sonnet-5",
-      "input": 11944,
-      "output": 12562,
-      "old_in": 17916,
-      "old_out": 18843,
+      "input": 0.75,
+      "output": 0.79,
+      "old_in": 1.12,
+      "old_out": 1.18,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-sonnet-5-5",
-      "input": 19803,
-      "output": 19803,
-      "old_in": 29704,
-      "old_out": 29704,
+      "input": 1.24,
+      "output": 1.24,
+      "old_in": 1.86,
+      "old_out": 1.86,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-1-flash",
-      "input": 8045,
-      "output": 8045,
-      "old_in": 12067,
-      "old_out": 12067,
+      "input": 0.5,
+      "output": 0.5,
+      "old_in": 0.75,
+      "old_out": 0.75,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-flash",
-      "input": 619,
-      "output": 619,
-      "old_in": 11209,
-      "old_out": 11209,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.7,
+      "old_out": 0.7,
       "disc": "-94%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "DeepSeek",
       "name": "deepseek-v4-pro",
-      "input": 8664,
-      "output": 8664,
-      "old_in": 12996,
-      "old_out": 12996,
+      "input": 0.54,
+      "output": 0.54,
+      "old_in": 0.81,
+      "old_out": 0.81,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5-3",
-      "input": 619,
-      "output": 619,
-      "old_in": 14722,
-      "old_out": 14722,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.92,
+      "old_out": 0.92,
       "disc": "-96%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5-3-flash",
-      "input": 458,
-      "output": 916,
-      "old_in": 15112,
-      "old_out": 15112,
+      "input": 0.03,
+      "output": 0.06,
+      "old_in": 0.94,
+      "old_out": 0.94,
       "disc": "-97%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-6-luna",
-      "input": 4744,
-      "output": 5124,
-      "old_in": 7116,
-      "old_out": 7686,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 0.3,
+      "output": 0.32,
+      "old_in": 0.44,
+      "old_out": 0.48,
+      "disc": "-32%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-6-sol",
-      "input": 5363,
-      "output": 6007,
-      "old_in": 8044,
-      "old_out": 9010,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 0.34,
+      "output": 0.38,
+      "old_in": 0.5,
+      "old_out": 0.56,
+      "disc": "-32%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-5-6-terra",
-      "input": 5157,
-      "output": 5466,
-      "old_in": 7735,
-      "old_out": 8199,
+      "input": 0.32,
+      "output": 0.34,
+      "old_in": 0.48,
+      "old_out": 0.51,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-1-sol",
-      "input": 5776,
-      "output": 6931,
-      "old_in": 8664,
-      "old_out": 10396,
+      "input": 0.36,
+      "output": 0.43,
+      "old_in": 0.54,
+      "old_out": 0.65,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-astra",
-      "input": 10211,
-      "output": 11758,
-      "old_in": 15316,
-      "old_out": 17637,
+      "input": 0.64,
+      "output": 0.73,
+      "old_in": 0.96,
+      "old_out": 1.1,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-luna",
-      "input": 4951,
-      "output": 5248,
-      "old_in": 7426,
-      "old_out": 7872,
+      "input": 0.31,
+      "output": 0.33,
+      "old_in": 0.46,
+      "old_out": 0.49,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gpt-6-sol",
-      "input": 5570,
-      "output": 6182,
-      "old_in": 8355,
-      "old_out": 9273,
+      "input": 0.35,
+      "output": 0.39,
+      "old_in": 0.52,
+      "old_out": 0.58,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Other",
       "name": "hy4-preview",
-      "input": 4641,
-      "output": 4641,
-      "old_in": 6961,
-      "old_out": 6961,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 0.29,
+      "output": 0.29,
+      "old_in": 0.44,
+      "old_out": 0.44,
+      "disc": "-34%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k2-7-code",
-      "input": 8045,
-      "output": 8045,
-      "old_in": 12067,
-      "old_out": 12067,
+      "input": 0.5,
+      "output": 0.5,
+      "old_in": 0.75,
+      "old_out": 0.75,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k3",
-      "input": 619,
-      "output": 619,
-      "old_in": 16096,
-      "old_out": 16096,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 1.01,
+      "old_out": 1.01,
       "disc": "-96%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Moonshot",
       "name": "kimi-k3-1-pro",
-      "input": 619,
-      "output": 619,
-      "old_in": 12451,
-      "old_out": 12451,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.78,
+      "old_out": 0.78,
       "disc": "-95%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Other",
       "name": "mimo-v2-6-pro",
-      "input": 6188,
-      "output": 6188,
-      "old_in": 9282,
-      "old_out": 9282,
+      "input": 0.39,
+      "output": 0.39,
+      "old_in": 0.58,
+      "old_out": 0.58,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "MiniMax",
       "name": "minimax-m3",
-      "input": 619,
-      "output": 619,
-      "old_in": 10525,
-      "old_out": 10525,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.66,
+      "old_out": 0.66,
       "disc": "-94%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "MiniMax",
       "name": "minimax-m3-1-flash",
-      "input": 5260,
-      "output": 5260,
-      "old_in": 7890,
-      "old_out": 7890,
+      "input": 0.33,
+      "output": 0.33,
+      "old_in": 0.49,
+      "old_out": 0.49,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Z.ai",
       "name": "glm-5.2",
-      "input": 619,
-      "output": 619,
-      "old_in": 12106,
-      "old_out": 12106,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.76,
+      "old_out": 0.76,
       "disc": "-95%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Other",
       "name": "mimo-v2.6-pro",
-      "input": 619,
-      "output": 619,
-      "old_in": 15837,
-      "old_out": 15837,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.99,
+      "old_out": 0.99,
       "disc": "-96%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gptoss-120b",
-      "input": 619,
-      "output": 619,
-      "old_in": 10600,
-      "old_out": 10600,
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.66,
+      "old_out": 0.66,
       "disc": "-94%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "OpenAI",
       "name": "gptoss-20b",
-      "input": 619,
-      "output": 619,
-      "old_in": 11290,
-      "old_out": 11290,
-      "disc": "-95%",
-      "ctx": "1 juta token"
+      "input": 0.04,
+      "output": 0.04,
+      "old_in": 0.71,
+      "old_out": 0.71,
+      "disc": "-94%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-fable-5",
-      "input": 21659,
-      "output": 22897,
-      "old_in": 32488,
-      "old_out": 34345,
+      "input": 1.35,
+      "output": 1.43,
+      "old_in": 2.03,
+      "old_out": 2.15,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-opus-4-6",
-      "input": 13305,
-      "output": 66525,
-      "old_in": 19957,
-      "old_out": 99787,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 0.83,
+      "output": 4.16,
+      "old_in": 1.25,
+      "old_out": 6.24,
+      "disc": "-34%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-opus-4-7",
-      "input": 13924,
-      "output": 69620,
-      "old_in": 20886,
-      "old_out": 104430,
-      "disc": "-33%",
-      "ctx": "1 juta token"
+      "input": 0.87,
+      "output": 4.35,
+      "old_in": 1.31,
+      "old_out": 6.53,
+      "disc": "-34%",
+      "ctx": "1M tokens"
     },
     {
       "vendor": "Anthropic",
       "name": "claude-sonnet-4-6",
-      "input": 11449,
-      "output": 57243,
-      "old_in": 17173,
-      "old_out": 85864,
+      "input": 0.72,
+      "output": 3.58,
+      "old_in": 1.07,
+      "old_out": 5.37,
       "disc": "-33%",
-      "ctx": "1 juta token"
+      "ctx": "1M tokens"
     }
   ]
 }

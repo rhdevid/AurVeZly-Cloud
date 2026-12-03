@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalContent } from '@/components/LegalPage';
 
+/** Static route metadata for the Terms of Service page. */
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
     'Terms of service for AurVeZly Cloud: VPS, VDS, shared hosting, Minecraft servers, and AI model access.',
 };
 
+/** Structured English Terms of Service rendered into the shared legal template. */
 const content: LegalContent = {
   title: 'Terms of Service',
   summary: 'Rules for using the cloud, hosting, game server, and AI model services at AurVeZly Cloud.',
@@ -219,6 +221,7 @@ const content: LegalContent = {
   ],
 };
 
+/** Static Terms of Service page component. */
 export default function TermsPage() {
   return <LegalPage content={content} updated="November 2026" />;
 }
