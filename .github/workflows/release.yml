@@ -19,10 +19,9 @@ jobs:
           targets: aarch64-unknown-linux-musl
 
       - name: Install musl cross toolchain
-        uses: messense/rust-musl-cross@v2
+        uses: taiki-e/cross-action@v1
         with:
           target: aarch64-unknown-linux-musl
-          compiler: gcc
 
       - name: Build release (aarch64-unknown-linux-musl)
         run: |
