@@ -18,12 +18,6 @@ jobs:
           toolchain: stable
           targets: aarch64-unknown-linux-musl
 
-      - name: Install musl cross toolchain
-        uses: messense/rust-musl-cross@v1
-        with:
-          target: aarch64-unknown-linux-musl
-          compiler: gcc
-
       - name: Build release (aarch64-unknown-linux-musl)
         run: |
           cargo build --release --target aarch64-unknown-linux-musl
