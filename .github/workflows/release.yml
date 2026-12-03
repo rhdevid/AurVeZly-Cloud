@@ -18,16 +18,14 @@ jobs:
           toolchain: stable
           targets: aarch64-unknown-linux-musl
 
-      - name: Install clang and musl tools
+      - name: Install aarch64 cross-compiler toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld musl-tools
+          sudo apt-get install -y gcc-aarch64-linux-gnu
 
       - name: Build release (aarch64-unknown-linux-musl)
         env:
-          CC_aarch64_unknown_linux_musl: clang
-          CFLAGS_aarch64_unknown_linux_musl: -target aarch64-linux-musl
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: clang
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
         run: |
           cargo build --release --target aarch64-unknown-linux-musl
 
