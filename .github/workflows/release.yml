@@ -1,0 +1,47 @@
+name: Build AuraVeZly Auth (ARM64 musl)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: aarch64-unknown-linux-musl
+
+      - name: Install musl cross linker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools aarch64-linux-musl-gcc
+
+      - name: Build release (aarch64-unknown-linux-musl)
+        run: |
+          cargo build --release --target aarch64-unknown-linux-musl
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurvezly-auth-arm64-musl
+          path: target/aarch64-unknown-linux-musl/release/aurvezly-auth
+          retention-days: 7
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: AuraVeZly Auth v${{ github.run_number }} (ARM64 musl)
+          body: |
+            Cross-compiled for **aarch64-unknown-linux-musl**.
+            Ready to run on ARM64 Android (Termux) / Linux without glibc.
+          files: target/aarch64-unknown-linux-musl/release/aurvezly-auth
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
