@@ -19,6 +19,8 @@ jobs:
           targets: aarch64-unknown-linux-musl
 
       - name: Build release (aarch64-unknown-linux-musl)
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
         run: |
           cargo build --release --target aarch64-unknown-linux-musl
 
