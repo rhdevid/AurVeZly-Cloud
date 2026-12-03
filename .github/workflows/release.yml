@@ -18,14 +18,13 @@ jobs:
           toolchain: stable
           targets: aarch64-unknown-linux-musl
 
-      - name: Install musl cross linker
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y musl-tools aarch64-linux-musl-gcc
-
       - name: Build release (aarch64-unknown-linux-musl)
         run: |
           cargo build --release --target aarch64-unknown-linux-musl
+
+      - name: Verify binary architecture
+        run: |
+          file target/aarch64-unknown-linux-musl/release/aurvezly-auth
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v4
