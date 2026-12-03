@@ -1,21 +1,4 @@
-# Dependencies
-node_modules/
-
-# Next.js build cache and intermediate export
-.next/
-out/
-
-# Environment and secrets
+/target
+Cargo.lock
 .env
-.env.*
-!.env.example
-
-# Logs and OS files
-*.log
-.DS_Store
-
-# Rust build output
-target/
-
-# Rust build artifacts
 *.rs.bak
