@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "frontend: dev",
+      "type": "shell",
+      "command": "npm run dev",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "frontend: typecheck",
+      "type": "shell",
+      "command": "npm run typecheck",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "frontend: build + dist",
+      "type": "shell",
+      "command": "npm run build:dist",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "gateway: test",
+      "type": "shell",
+      "command": "npm --prefix services/gateway test",
+      "problemMatcher": []
+    },
+    {
+      "label": "gateway: typecheck",
+      "type": "shell",
+      "command": "npm --prefix services/gateway run typecheck",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "auth: fmt + clippy",
+      "type": "shell",
+      "command": "cargo fmt --manifest-path services/auth-rust/Cargo.toml && cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings",
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "stack: docker compose up",
+      "type": "shell",
+      "command": "docker compose up --build -d",
+      "problemMatcher": []
+    }
+  ]
+}
