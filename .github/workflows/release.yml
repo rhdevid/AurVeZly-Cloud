@@ -63,13 +63,12 @@ jobs:
         with:
           go-version: '1.22'
       - name: Compile Go Binary
+        working-directory: services/vps-manage
         env:
           CGO_ENABLED: 0
           GOOS: linux
           GOARCH: amd64
-        run: |
-          MAIN_PKG=$(go list -f '{{if eq .Name "main"}}{{.ImportPath}}{{end}}' ./services/vps-manage/... | head -n 1)
-          go build -ldflags="-s -w" -o vps-manage-linux-amd64 "$MAIN_PKG"
+        run: go build -ldflags="-s -w" -o ../../vps-manage-linux-amd64 ./cmd/vpsmgr
       - uses: actions/upload-artifact@v4
         with:
           name: go-binary
