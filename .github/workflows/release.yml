@@ -1,55 +1,120 @@
-name: Build AuraVeZly Auth (ARM64 musl)
+name: Build and Release Stack
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-nextjs:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          toolchain: stable
-          targets: aarch64-unknown-linux-musl
-
-      - name: Install aarch64 cross-compiler toolchain
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - name: Archive Next.js Build
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc-aarch64-linux-gnu
+          if [ -d "out" ]; then
+            tar -czf nextjs-static.tar.gz out/
+          elif [ -d ".next/standalone" ]; then
+            cp -r public .next/standalone/public
+            mkdir -p .next/standalone/.next
+            cp -r .next/static .next/standalone/.next/static
+            tar -czf nextjs-standalone.tar.gz -C .next/standalone .
+          else
+            tar -czf nextjs-build.tar.gz .next/ public/ package.json package-lock.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-build
+          path: nextjs-*.tar.gz
 
-      - name: Build release (aarch64-unknown-linux-musl)
+  build-gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: services/gateway/package-lock.json
+      - run: npm --prefix services/gateway ci
+      - run: npm --prefix services/gateway run build --if-present
+      - name: Archive Gateway
+        run: tar -czf gateway-build.tar.gz services/gateway/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gateway-build
+          path: gateway-build.tar.gz
+
+  build-golang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Compile Go Binary
         env:
-          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: aarch64-linux-gnu-gcc
+          CGO_ENABLED: 0
+          GOOS: linux
+          GOARCH: amd64
         run: |
-          cargo build --release --target aarch64-unknown-linux-musl
-
-      - name: Verify binary architecture
-        run: |
-          file target/aarch64-unknown-linux-musl/release/aurvezly-auth
-
-      - name: Upload binary artifact
-        uses: actions/upload-artifact@v4
+          MAIN_PKG=$(go list -f '{{if eq .Name "main"}}{{.ImportPath}}{{end}}' ./services/vps-manage/... | head -n 1)
+          go build -ldflags="-s -w" -o vps-manage-linux-amd64 "$MAIN_PKG"
+      - uses: actions/upload-artifact@v4
         with:
-          name: aurvezly-auth-arm64-musl
-          path: target/aarch64-unknown-linux-musl/release/aurvezly-auth
-          retention-days: 7
+          name: go-binary
+          path: vps-manage-linux-amd64
 
-      - name: Create GitHub Release
+  build-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: services/auth-rust
+      - name: Compile Rust Release Binary
+        run: |
+          cargo build --release --manifest-path services/auth-rust/Cargo.toml
+          BIN_PATH=$(find services/auth-rust/target/release -maxdepth 1 -type f -executable ! -name "*.d" | head -n 1)
+          cp "$BIN_PATH" ./auth-rust-linux-amd64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rust-binary
+          path: auth-rust-linux-amd64
+
+  publish-release:
+    needs: [build-nextjs, build-gateway, build-golang, build-rust]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: ./artifacts
+      - name: Set Release Tag
+        id: meta
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            echo "TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "TAG=nightly-${{ github.run_number }}" >> $GITHUB_OUTPUT
+          fi
+      - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: AuraVeZly Auth v${{ github.run_number }} (ARM64 musl)
-          body: |
-            Cross-compiled for **aarch64-unknown-linux-musl**.
-            Ready to run on ARM64 Android (Termux) / Linux without glibc.
-          files: target/aarch64-unknown-linux-musl/release/aurvezly-auth
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ steps.meta.outputs.TAG }}
+          name: Release ${{ steps.meta.outputs.TAG }} (${{ github.sha }})
+          files: |
+            artifacts/nextjs-build/*
+            artifacts/gateway-build/*
+            artifacts/go-binary/*
+            artifacts/rust-binary/*
