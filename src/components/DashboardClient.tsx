@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import VpsManager from '@/components/VpsManager';
 
-/** Cached display profile stored in browser localStorage. */
-type User = { email: string; name: string; at: number };
+/** Authenticated user profile returned by `/auth/me/`. */
+type User = { id?: string; email: string; name: string };
 
-const KEY = 'aurvezly.session.v1';
+const PROFILE_KEY = 'aurvezly.profile.v1';
+const LEGACY_KEY = 'aurvezly.session.v1';
+const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || '/api/v1').replace(/\/$/, '');
 
 /** Sidebar navigation tabs rendered in the workspace shell. */
 const pages = [
@@ -21,18 +24,11 @@ type Page = (typeof pages)[number][0];
 /** Contextual subtitle shown below the active section heading. */
 const subtitles: Record<Page, string> = {
   overview: 'Service status and account activity.',
-  servers: 'Your compute services.',
+  servers: 'Manage VPS nodes, SSH commands, and panel installations.',
   keys: 'AI Gateway access.',
   billing: 'Payment history and invoices.',
   profile: 'Demo account information.',
 };
-
-/** Illustrative server rows until provisioning APIs are wired. */
-const demoRows: [string, string, string, string][] = [
-  ['web-prod-01', 'VPS 4C / 8G', '103.24.11.8', 'running'],
-  ['mc-community', 'Minecraft Pro', '103.24.11.19', 'running'],
-  ['worker-ai', 'VPS 2C / 4G', '103.24.11.27', 'reboot'],
-];
 
 /** Illustrative invoice rows until billing APIs are wired. */
 const demoInvoices: [string, string, string][] = [
@@ -56,18 +52,33 @@ export default function DashboardClient() {
   const [menu, setMenu] = useState(false);
   const [toast, setToast] = useState('');
 
-  // Guard the demo dashboard view if no client session summary is present.
+  // Verify the HttpOnly session cookie with `/auth/me/` before rendering the workspace.
   useEffect(() => {
-    try {
-      const cached = JSON.parse(localStorage.getItem(KEY) || 'null') as User | null;
-      if (!cached) {
+    const controller = new AbortController();
+    fetch(`${API}/auth/me/`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
+      .then((response) => (response.ok ? (response.json() as Promise<User>) : null))
+      .then((activeUser) => {
+        if (!activeUser?.email) {
+          window.location.replace('/login/');
+          return;
+        }
+        const profile = {
+          id: activeUser.id,
+          email: activeUser.email,
+          name: activeUser.name || activeUser.email.split('@')[0],
+        };
+        setUser(profile);
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ email: profile.email, name: profile.name }));
+        } catch {
+          // Ignore storage errors; session cookie remains authoritative.
+        }
+      })
+      .catch((cause) => {
+        if (cause instanceof Error && cause.name === 'AbortError') return;
         window.location.replace('/login/');
-        return;
-      }
-      setUser(cached);
-    } catch {
-      window.location.replace('/login/');
-    }
+      });
+    return () => controller.abort();
   }, []);
 
   /** Shows a temporary status toast that auto-dismisses after 2.4 seconds. */
@@ -76,9 +87,23 @@ export default function DashboardClient() {
     window.setTimeout(() => setToast(''), 2400);
   };
 
-  /** Clears local demo state and returns the user to `/login/`. */
-  const logout = () => {
-    localStorage.removeItem(KEY);
+  /** Revokes the session cookie and returns the user to `/login/`. */
+  const logout = async () => {
+    try {
+      await fetch(`${API}/auth/logout/`, {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+      });
+    } catch {
+      // Proceed to clear local cache and redirect even if the request fails.
+    }
+    try {
+      localStorage.removeItem(PROFILE_KEY);
+      localStorage.removeItem(LEGACY_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
     window.location.assign('/login/');
   };
 
@@ -157,9 +182,14 @@ export default function DashboardClient() {
                   <h2>Hello, {user.name}</h2>
                   <p>This is a summary of your demo workspace.</p>
                 </div>
-                <a className="button blue-button" href="/#services">
-                  Add a service
-                </a>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="button glass-button small" onClick={() => setPage('servers')}>
+                    Manage VPS
+                  </button>
+                  <a className="button blue-button small" href="/vps/">
+                    Open VPS Console
+                  </a>
+                </div>
               </div>
               <section className="metric-grid">
                 <article className="glass metric">
@@ -233,28 +263,7 @@ export default function DashboardClient() {
             </>
           )}
 
-          {page === 'servers' && (
-            <section className="glass dashboard-panel">
-              <div className="panel-title">
-                <h3>Server list</h3>
-                <button
-                  className="button blue-button small"
-                  onClick={() => notify('Demo: provisioning is not connected yet.')}
-                >
-                  New server
-                </button>
-              </div>
-              {demoRows.map((r) => (
-                <div className="data-row" key={r[0]}>
-                  <b>{r[0]}</b>
-                  <span>{r[1]}</span>
-                  <code>{r[2]}</code>
-                  <span>{r[3] === 'running' ? 'Running' : 'Needs reboot'}</span>
-                  <button onClick={() => notify('Demo: server management is not connected yet.')}>Manage</button>
-                </div>
-              ))}
-            </section>
-          )}
+          {page === 'servers' && <VpsManager locale="en" apiBase={API} onNotify={notify} />}
 
           {page === 'keys' && (
             <section className="glass dashboard-panel">

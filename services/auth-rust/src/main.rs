@@ -16,7 +16,7 @@ mod validation;
 
 use std::{error::Error, sync::Arc, time::Duration};
 
-use sqlx::postgres::PgPoolOptions;
+use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 use tokio::net::TcpListener;
 use tower_http::{limit::RequestBodyLimitLayer, trace::TraceLayer};
 
@@ -35,10 +35,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let config = Config::from_env()?;
 
+    let connect_options: PgConnectOptions = config.database_url.parse()?;
+    let connect_options = connect_options.ssl_mode(config.db_ssl_mode.parse()?);
+
     let pool = PgPoolOptions::new()
         .max_connections(config.db_pool_size)
         .acquire_timeout(Duration::from_secs(config.db_acquire_timeout_secs))
-        .connect(&config.database_url)
+        .connect_with(connect_options)
         .await?;
 
     sqlx::migrate!().run(&pool).await?;

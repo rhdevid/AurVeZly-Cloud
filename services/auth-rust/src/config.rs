@@ -56,6 +56,8 @@ pub struct Config {
     pub db_pool_size: u32,
     /// Seconds to wait for a pooled connection before failing a request.
     pub db_acquire_timeout_secs: u64,
+    /// PostgreSQL SSL mode (`require`, `prefer`, `disable`).
+    pub db_ssl_mode: String,
 }
 
 impl Config {
@@ -93,6 +95,8 @@ impl Config {
             Err(_) => DEFAULT_DB_POOL_SIZE,
         };
 
+        let db_ssl_mode = env::var("DB_SSL_MODE").unwrap_or_else(|_| "prefer".to_string());
+
         Ok(Self {
             database_url,
             cookie_secure,
@@ -100,6 +104,7 @@ impl Config {
             bind_addr: SocketAddr::from(([0, 0, 0, 0], port)),
             db_pool_size,
             db_acquire_timeout_secs: DB_ACQUIRE_TIMEOUT_SECS,
+            db_ssl_mode,
         })
     }
 }

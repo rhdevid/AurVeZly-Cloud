@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useState } from 'react';
 type AuthUser = { id: string; email: string; name: string };
 type Mode = 'login' | 'signup';
 
-const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || 'http://localhost:8787/api/v1').replace(/\/$/, '');
+const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || '/api/v1').replace(/\/$/, '');
 
 export default function LoginClient() {
   const [mode, setMode] = useState<Mode>('login');
@@ -18,7 +18,7 @@ export default function LoginClient() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${API}/auth/me`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
+    fetch(`${API}/auth/me/`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
       .then((r) => (r.ok ? (r.json() as Promise<AuthUser>) : null))
       .then((user) => { if (user) window.location.replace('/dashboard/'); })
       .catch(() => undefined);
@@ -30,7 +30,7 @@ export default function LoginClient() {
     setError('');
     setBusy(true);
     try {
-      const response = await fetch(`${API}/auth/${mode === 'signup' ? 'signup' : 'login'}`, {
+      const response = await fetch(`${API}/auth/${mode === 'signup' ? 'signup' : 'login'}/`, {
         method: 'POST',
         credentials: 'include',
         cache: 'no-store',

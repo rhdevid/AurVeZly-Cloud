@@ -8,48 +8,57 @@
 
 ## English
 
-**AurVeZly Cloud** is a cloud infrastructure storefront and account dashboard covering VPS, Shared Hosting, Minecraft Hosting, VDS, and a unified AI Token Gateway.
+**AurVeZly Cloud** is a cloud infrastructure storefront, account dashboard, and unified **VPS Manager** built with Next.js App Router and Tailwind CSS, covering VPS, Shared Hosting, Minecraft Hosting, VDS, and an AI Token Gateway.
 
 ### Implementation Status
 
 | Feature Area | Status | Notes |
 |---|---|---|
-| Marketing Storefront & Catalog | Ready | Static Next.js export (`src/app/page.tsx` + `src/lib/catalog.json`) |
-| Legal Pages (`/terms`, `/refund-policy`, `/privacy-policy`) | Ready | Static Server Components using `src/components/LegalPage.tsx` |
-| Signup, Login, Session Check (`/auth/me`), Logout | Implemented (Backend) | Runs through the Hono gateway → Rust Axum service → PostgreSQL 16 |
-| Billing, Invoices, Server Provisioning, AI Usage | Demo / UI Only | Dashboard values and action buttons are illustrative placeholders |
+| Marketing Storefront & Catalog | Ready | `src/app/page.tsx` + `src/lib/catalog.json` |
+| Legal Pages (`/terms`, `/refund-policy`, `/privacy-policy`) | Ready | Server Components using `src/components/LegalPage.tsx` |
+| Auth (`/api/v1/auth/*` + `/login`) | Ready | Next.js API routes (`scrypt` + SHA-256 `HttpOnly` session cookies) & external gateway/Rust service support |
+| Unified VPS Manager (`/vps` & `/dashboard`) | Ready | Manage VPS nodes, SSH command console, and Pterodactyl theme editor |
+| Searchable Stack & Custom Package Installer | Ready | Search 20+ presets (aaPanel, Pterodactyl, Node.js, Go, Python, PostgreSQL, Docker, Nginx, Caddy, Certbot, etc.) or install any custom package name |
+| Domain & Auto-SSL Binding | Ready | Point domains to any VPS port with Nginx or Caddy, auto-provisioning missing proxy/Certbot packages + DNS A-record guide |
+| Web Upload & Auto-Deploy (Frontend / Backend) | Ready | Upload frontend/backend bundles and auto-install missing VPS runtimes/dependencies (Node.js, PM2, Go, Python, Rust, PHP, Docker, Nginx, Certbot) |
+| Billing & Usage Summaries | Demo / UI Only | Illustrative placeholders; no live payment collection |
 
 ### Architecture
 
 ```text
-Browser (Next.js static export)
-        │  HTTPS + HttpOnly session cookie
+Browser (Next.js App Router + Tailwind CSS)
+        │  Same-origin /api/v1/* (HttpOnly session cookie)
         ▼
-Hono Gateway (public, port 8787)
-        │  internal Docker network
-        ▼
-Rust Axum Auth Service (private, port 8081) ── SQLx ── PostgreSQL 16
-```
+Next.js Standalone Server (port 3000)
+        ├── /api/v1/auth/*           ── Account signup, login, session, logout
+        ├── /api/v1/vps/*            ── VPS CRUD, SSH command execution
+        ├── /api/v1/vps/[id]/domains ── Domain binding + Nginx/Caddy/Certbot auto-setup
+        ├── /api/v1/vps/[id]/deploy  ── Web bundle upload + missing dependency installer
+        ├── /api/v1/install          ── Searchable catalog & custom package installer
+        └── /api/v1/pterodactyl/[id] ── Pterodactyl HTML/CSS customization
 
-- **Strict trust boundary:** The browser only communicates with the Hono gateway.
-- **Gateway responsibilities:** Enforces `Origin` checks, 16 KB body size limit, per-IP rate limiting on signup/login, security headers, and strict path allowlisting.
-- **Auth service responsibilities:** Owns Argon2id password hashing, SHA-256 session token digests, parameterized SQLx queries, and `HttpOnly` cookie issuance. It is never exposed publicly.
+Microservices (containerized / optional standalone deployment):
+├── services/gateway/                ── Public Hono API Gateway (origin guard, rate limit)
+├── services/auth-rust/              ── Private Rust + Axum + SQLx auth service (PostgreSQL 16)
+└── services/vps-manage/             ── Go VPS Manager service (SSH, AES-256-GCM, SQLite/Postgres)
+```
 
 ### Repository Structure
 
 ```text
 .
-├── src/                         # Primary English Next.js App Router frontend
-│   ├── app/                     # Routes: /, /login, /dashboard, /terms, /refund-policy, /privacy-policy
-│   ├── components/              # Client UI components
-│   └── lib/                     # Catalog JSON and i18n message dictionary
+├── src/                         # Unified Next.js App Router + Tailwind CSS frontend & API
+│   ├── app/                     # Routes: /, /login, /dashboard, /vps, /terms, /refund-policy, /privacy-policy, /api/v1/*
+│   ├── components/              # UI components including VpsManager & modular vps/ panels
+│   └── lib/                     # Catalog JSON, i18n copy, auth-store, and vps-store
 ├── services/
 │   ├── gateway/                 # Public Hono API gateway (Node.js + TypeScript)
-│   └── auth-rust/               # Private authentication service (Rust + Axum + SQLx)
-├── English/                     # Standalone English edition (frontend + services)
-├── Indonesia/                   # Standalone Indonesian edition (frontend + services)
-├── scripts/                     # Build helper scripts (e.g. copy-export.mjs)
-├── .github/workflows/ci.yml     # CI pipeline for Next.js, Hono gateway, and Rust auth
+│   ├── auth-rust/               # Private authentication service (Rust + Axum + SQLx)
+│   └── vps-manage/              # Unified Go VPS Manager service (moved from legacy root /cmd & /internal)
+├── English/                     # Standalone English edition (synced Next.js + Tailwind + services)
+├── Indonesia/                   # Standalone Indonesian edition (synced Next.js + Tailwind + services)
+├── scripts/                     # Build helper scripts (copy-export.mjs)
+├── .github/workflows/ci.yml     # CI pipeline for Next.js, gateway, and services
 ├── docker-compose.yml           # Local stack: PostgreSQL 16 + auth-rust + gateway
 ├── SECURITY.md                  # Security architecture and vulnerability reporting policy
 ├── AGENTS.md                    # Engineering conventions for coding agents
@@ -58,41 +67,20 @@ Rust Axum Auth Service (private, port 8081) ── SQLx ── PostgreSQL 16
 
 ### Getting Started Locally
 
-#### 1. Configure Environment Variables
-
-```bash
-cp .env.example .env
-```
-
-Set a strong random `POSTGRES_PASSWORD` in `.env` (for example via `openssl rand -hex 32`). Never commit `.env`.
-
-#### 2. Start PostgreSQL, Rust Auth Service, and Hono Gateway
-
-```bash
-docker compose up --build -d
-docker compose ps
-```
-
-- Public gateway health check: `http://localhost:8787/health`
-- Internal Rust health check (Docker network only): `http://auth:8081/healthz`
-
-#### 3. Run the Next.js Frontend
-
 ```bash
 npm ci
-NEXT_PUBLIC_AUTH_API_URL=http://localhost:8787/api/v1 npm run dev
+npm run dev
 ```
 
-Open `http://localhost:3000/` in your browser. Visit `/login/` to create an account or sign in when the backend stack is running.
+Open `http://localhost:3000/` in your browser. Visit `/login/` to create an account, `/dashboard/` for the workspace, or `/vps/` for the dedicated VPS Manager console.
 
 ### Verification & Build Commands
 
 ```bash
-# Frontend (Next.js)
-npm run dev            # Start local dev server on 0.0.0.0:3000
-npm run typecheck      # Run strict TypeScript typecheck
-npm run build          # Build static export into out/
-npm run build:dist     # Build static export and copy to dist/
+# Next.js Application
+npm run dev            # Start dev server on 0.0.0.0:3000
+npm run typecheck      # Run strict TypeScript check (tsc --noEmit)
+npm run build          # Production standalone build into .next/
 
 # Gateway (Hono)
 npm --prefix services/gateway run typecheck
@@ -101,53 +89,34 @@ npm --prefix services/gateway test
 # Auth Service (Rust)
 cargo fmt    --manifest-path services/auth-rust/Cargo.toml -- --check
 cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings
-cargo build  --manifest-path services/auth-rust/Cargo.toml
+
+# VPS Manager (Go)
+go test ./services/vps-manage/...
 ```
 
 ### API Reference
 
 Base path: `/api/v1`
 
-| Method | Endpoint | Request Body | Response |
-|---|---|---|---|
-| `POST` | `/auth/signup` | `{ email, name, password }` | `201` user profile + `Set-Cookie` |
-| `POST` | `/auth/login` | `{ email, password }` | `200` user profile + `Set-Cookie` |
-| `GET` | `/auth/me` | — | `200` user profile, or `401` |
-| `POST` | `/auth/logout` | — | `200`, session revoked & cookie cleared |
-| `GET` | `/health` | — | `200` gateway status |
-
-### Environment Variables
-
-See `.env.example` for the full list:
-
-| Variable | Service | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| `DATABASE_URL` | Rust Auth | PostgreSQL connection string |
-| `COOKIE_SECURE` | Rust Auth | Set `true` in production (requires HTTPS); `false` for local HTTP |
-| `SESSION_TTL_HOURS` | Rust Auth | Session lifetime in hours (default `12`, max `168`) |
-| `DB_POOL_SIZE` | Rust Auth | Maximum PostgreSQL pool connections (default `10`) |
-| `PORT` | Rust Auth | Internal Rust listener port (default `8081`) |
-| `RUST_LOG` | Rust Auth | Log filter level (default `info`) |
-| `AUTH_SERVICE_URL` | Gateway | Internal URL of the Rust auth service |
-| `WEB_ORIGIN` | Gateway | Allowed browser `Origin` for credentialed requests |
-| `GATEWAY_PORT` | Gateway | Gateway container port (default `8787`) |
-| `GATEWAY_BIND` | Gateway | Host bind IP in Docker Compose (default `127.0.0.1`) |
-| `RATE_LIMIT_MAX` | Gateway | Max signup/login requests per window per IP (default `10`) |
-| `RATE_LIMIT_WINDOW_MS` | Gateway | Rate-limit window duration in ms (default `60000`) |
-| `NEXT_PUBLIC_AUTH_API_URL` | Frontend | Public HTTPS base URL of the Hono gateway (`/api/v1`) |
+| `POST` | `/auth/signup` | Create account + `Set-Cookie` |
+| `POST` | `/auth/login` | Sign in + `Set-Cookie` |
+| `GET` | `/auth/me` | Verify active session |
+| `POST` | `/auth/logout` | Revoke session & clear cookie |
+| `GET` / `POST` | `/vps` | List VPS nodes, audit logs, domains, deployments / add VPS |
+| `PATCH` / `DELETE` | `/vps/[id]` | Update or delete a VPS node |
+| `POST` | `/vps/[id]/command` | Execute SSH command on VPS |
+| `GET` / `POST` / `DELETE` | `/vps/[id]/domains` | Bind or remove custom domain with Nginx/Caddy + Auto-SSL |
+| `GET` / `POST` | `/vps/[id]/deploy` | Upload frontend/backend web bundle & auto-install missing deps |
+| `GET` / `POST` | `/install` | Search stack catalog (`?q=`) or install preset/custom package |
+| `GET` / `POST` | `/pterodactyl/[id]` | Read or save Pterodactyl custom HTML/CSS |
+| `GET` | `/health` | Health status |
 
-### Deployment Notes
+### Security & License
 
-- The frontend builds as a static export (`out/`), suitable for any static host such as Cloudflare Pages, Nginx, or S3.
-- Static hosts cannot execute Node.js or Rust services. Deploy `services/gateway/` and `services/auth-rust/` separately in containers, then rebuild the frontend with `NEXT_PUBLIC_AUTH_API_URL` pointing to your public gateway URL.
-
-### Security
-
-See [SECURITY.md](SECURITY.md) for the security model and responsible vulnerability disclosure instructions.
-
-### License
-
-MIT — see [LICENSE](LICENSE).
+- See [SECURITY.md](SECURITY.md) for the security model and vulnerability reporting.
+- Licensed under MIT — see [LICENSE](LICENSE).
 
 ---
 
@@ -155,48 +124,37 @@ MIT — see [LICENSE](LICENSE).
 
 ## Bahasa Indonesia
 
-**AurVeZly Cloud** adalah storefront infrastruktur cloud dan dasbor akun yang mencakup layanan VPS, Shared Hosting, Minecraft Hosting, VDS, serta AI Token Gateway terpadu.
+**AurVeZly Cloud** adalah storefront infrastruktur cloud, dasbor akun, dan **VPS Manager** terpadu berbasis Next.js App Router dan Tailwind CSS yang mencakup layanan VPS, Shared Hosting, Minecraft Hosting, VDS, dan AI Token Gateway.
 
 ### Status Implementasi
 
 | Area Fitur | Status | Catatan |
 |---|---|---|
-| Storefront & Katalog Layanan | Siap | Ekspor statis Next.js (`src/app/page.tsx` + `src/lib/catalog.json`) |
-| Halaman Legal (`/terms`, `/refund-policy`, `/privacy-policy`) | Siap | Server Component statis menggunakan `src/components/LegalPage.tsx` |
-| Daftar, Masuk, Cek Sesi (`/auth/me`), Keluar | Berjalan (Backend) | Melalui gateway Hono → layanan auth Rust Axum → PostgreSQL 16 |
-| Penagihan, Invoice, Provisioning Server, Pemakaian AI | Demo / UI Saja | Angka dan tombol aksi di dasbor bersifat ilustratif |
-
-### Arsitektur
-
-```text
-Browser (Ekspor statis Next.js)
-        │  HTTPS + cookie sesi HttpOnly
-        ▼
-Gateway Hono (publik, port 8787)
-        │  jaringan internal Docker
-        ▼
-Layanan Auth Rust Axum (privat, port 8081) ── SQLx ── PostgreSQL 16
-```
-
-- **Batas kepercayaan yang tegas:** Browser hanya berkomunikasi dengan gateway Hono.
-- **Tanggung jawab gateway:** Memvalidasi header `Origin`, membatasi ukuran body hingga 16 KB, menerapkan rate limiting per IP pada signup/login, menyisipkan header keamanan, dan membatasi jalur proxy secara ketat.
-- **Tanggung jawab layanan auth:** Menangani hashing kata sandi dengan Argon2id, menyimpan digest SHA-256 token sesi di PostgreSQL, menjalankan query SQLx terparameterisasi, serta menerbitkan cookie `HttpOnly`. Layanan ini tidak pernah diekspos ke publik.
+| Storefront & Katalog Layanan | Siap | `src/app/page.tsx` + `src/lib/catalog.json` |
+| Halaman Legal (`/terms`, `/refund-policy`, `/privacy-policy`) | Siap | Server Component menggunakan `src/components/LegalPage.tsx` |
+| Autentikasi (`/api/v1/auth/*` + `/login`) | Siap | Rute API Next.js (`scrypt` + cookie `HttpOnly` SHA-256) & dukungan gateway/Rust |
+| VPS Manager Terpadu (`/vps` & `/dashboard`) | Siap | Kelola node VPS, konsol perintah SSH, dan editor tema Pterodactyl |
+| Pencarian & Install Paket Bebas | Siap | Cari 20+ preset (aaPanel, Pterodactyl, Node.js, Go, Python, PostgreSQL, Docker, Nginx, Caddy, Certbot, dll.) atau install nama paket kustom apa pun |
+| Pasang Domain & Auto-SSL | Siap | Hubungkan domain ke port VPS dengan Nginx atau Caddy, otomatis menginstal proxy/Certbot yang belum terpasang + panduan DNS A-record |
+| Upload & Auto-Deploy Web (Frontend / Backend) | Siap | Upload bundle web frontend/backend lalu sistem otomatis menyiapkan & menginstal dependensi yang belum ada di VPS (Node.js, PM2, Go, Python, Rust, PHP, Docker, Nginx, Certbot) |
+| Ringkasan Tagihan & Pemakaian | Demo / UI Saja | Data ilustratif; tidak ada penagihan pembayaran nyata |
 
 ### Struktur Repositori
 
 ```text
 .
-├── src/                         # Frontend utama Next.js App Router (Bahasa Inggris)
-│   ├── app/                     # Rute: /, /login, /dashboard, /terms, /refund-policy, /privacy-policy
-│   ├── components/              # Komponen antarmuka klien
-│   └── lib/                     # Data katalog JSON dan kamus teks i18n
+├── src/                         # Frontend & API terpadu Next.js App Router + Tailwind CSS
+│   ├── app/                     # Rute: /, /login, /dashboard, /vps, /terms, /refund-policy, /privacy-policy, /api/v1/*
+│   ├── components/              # Komponen UI termasuk VpsManager & panel modular vps/
+│   └── lib/                     # Data katalog JSON, kamus i18n, auth-store, dan vps-store
 ├── services/
 │   ├── gateway/                 # Gateway API publik Hono (Node.js + TypeScript)
-│   └── auth-rust/               # Layanan autentikasi privat (Rust + Axum + SQLx)
-├── English/                     # Edisi mandiri Bahasa Inggris (frontend + layanan)
-├── Indonesia/                   # Edisi mandiri Bahasa Indonesia (frontend + layanan)
-├── scripts/                     # Skrip bantu build (mis. copy-export.mjs)
-├── .github/workflows/ci.yml     # Pipeline CI untuk Next.js, gateway Hono, dan auth Rust
+│   ├── auth-rust/               # Layanan autentikasi privat (Rust + Axum + SQLx)
+│   └── vps-manage/              # Layanan Go VPS Manager terpadu (hasil migrasi dari /cmd & /internal)
+├── English/                     # Edisi mandiri Bahasa Inggris (tersinkronisasi)
+├── Indonesia/                   # Edisi mandiri Bahasa Indonesia (tersinkronisasi)
+├── scripts/                     # Skrip bantu build (copy-export.mjs)
+├── .github/workflows/ci.yml     # Pipeline CI
 ├── docker-compose.yml           # Stack lokal: PostgreSQL 16 + auth-rust + gateway
 ├── SECURITY.md                  # Kebijakan keamanan dan pelaporan kerentanan
 ├── AGENTS.md                    # Aturan kerja rekayasa untuk agen coding
@@ -205,93 +163,33 @@ Layanan Auth Rust Axum (privat, port 8081) ── SQLx ── PostgreSQL 16
 
 ### Menjalankan Secara Lokal
 
-#### 1. Siapkan Variabel Lingkungan
-
-```bash
-cp .env.example .env
-```
-
-Isi `POSTGRES_PASSWORD` di `.env` dengan nilai acak yang kuat (misalnya melalui `openssl rand -hex 32`). Jangan pernah commit file `.env`.
-
-#### 2. Jalankan PostgreSQL, Layanan Auth Rust, dan Gateway Hono
-
-```bash
-docker compose up --build -d
-docker compose ps
-```
-
-- Health check gateway publik: `http://localhost:8787/health`
-- Health check internal Rust (khusus jaringan Docker): `http://auth:8081/healthz`
-
-#### 3. Jalankan Frontend Next.js
-
 ```bash
 npm ci
-NEXT_PUBLIC_AUTH_API_URL=http://localhost:8787/api/v1 npm run dev
+npm run dev
 ```
 
-Buka `http://localhost:3000/` di browser. Buka `/login/` untuk membuat akun atau masuk saat stack backend sedang berjalan.
-
-### Perintah Verifikasi & Build
-
-```bash
-# Frontend (Next.js)
-npm run dev            # Menjalankan server pengembangan lokal di 0.0.0.0:3000
-npm run typecheck      # Pemeriksaan TypeScript ketat
-npm run build          # Membuat ekspor statis ke folder out/
-npm run build:dist     # Membuat ekspor statis lalu menyalin ke dist/
-
-# Gateway (Hono)
-npm --prefix services/gateway run typecheck
-npm --prefix services/gateway test
-
-# Layanan Auth (Rust)
-cargo fmt    --manifest-path services/auth-rust/Cargo.toml -- --check
-cargo clippy --manifest-path services/auth-rust/Cargo.toml --all-targets -- -D warnings
-cargo build  --manifest-path services/auth-rust/Cargo.toml
-```
+Buka `http://localhost:3000/` di browser. Akses `/login/` untuk mendaftar atau masuk, `/dashboard/` untuk dasbor utama, atau `/vps/` untuk konsol VPS Manager lengkap.
 
 ### Referensi API
 
 Path dasar: `/api/v1`
 
-| Metode | Endpoint | Body Permintaan | Respons |
-|---|---|---|---|
-| `POST` | `/auth/signup` | `{ email, name, password }` | `201` profil pengguna + `Set-Cookie` |
-| `POST` | `/auth/login` | `{ email, password }` | `200` profil pengguna + `Set-Cookie` |
-| `GET` | `/auth/me` | — | `200` profil pengguna, atau `401` |
-| `POST` | `/auth/logout` | — | `200`, sesi dicabut & cookie dihapus |
-| `GET` | `/health` | — | `200` status gateway |
-
-### Variabel Lingkungan
-
-Lihat `.env.example` untuk daftar lengkap:
-
-| Variabel | Layanan | Keterangan |
+| Metode | Endpoint | Keterangan |
 |---|---|---|
-| `DATABASE_URL` | Rust Auth | String koneksi PostgreSQL |
-| `COOKIE_SECURE` | Rust Auth | Set `true` di produksi (wajib HTTPS); `false` untuk HTTP lokal |
-| `SESSION_TTL_HOURS` | Rust Auth | Masa berlaku sesi dalam jam (default `12`, maks `168`) |
-| `DB_POOL_SIZE` | Rust Auth | Jumlah maksimal koneksi pool PostgreSQL (default `10`) |
-| `PORT` | Rust Auth | Port listener internal Rust (default `8081`) |
-| `RUST_LOG` | Rust Auth | Level filter log (default `info`) |
-| `AUTH_SERVICE_URL` | Gateway | URL internal layanan auth Rust |
-| `WEB_ORIGIN` | Gateway | `Origin` browser yang diizinkan untuk permintaan berkredensial |
-| `GATEWAY_PORT` | Gateway | Port kontainer gateway (default `8787`) |
-| `GATEWAY_BIND` | Gateway | IP bind host di Docker Compose (default `127.0.0.1`) |
-| `RATE_LIMIT_MAX` | Gateway | Maksimal percobaan signup/login per window per IP (default `10`) |
-| `RATE_LIMIT_WINDOW_MS` | Gateway | Durasi window rate-limit dalam ms (default `60000`) |
-| `NEXT_PUBLIC_AUTH_API_URL` | Frontend | URL dasar HTTPS publik gateway Hono (`/api/v1`) |
+| `POST` | `/auth/signup` | Daftar akun baru + `Set-Cookie` |
+| `POST` | `/auth/login` | Masuk akun + `Set-Cookie` |
+| `GET` | `/auth/me` | Verifikasi sesi aktif |
+| `POST` | `/auth/logout` | Cabut sesi & hapus cookie |
+| `GET` / `POST` | `/vps` | Ambil daftar VPS, audit log, domain, deployment / tambah VPS |
+| `PATCH` / `DELETE` | `/vps/[id]` | Ubah atau hapus node VPS |
+| `POST` | `/vps/[id]/command` | Jalankan perintah SSH pada VPS |
+| `GET` / `POST` / `DELETE` | `/vps/[id]/domains` | Pasang atau hapus domain dengan Nginx/Caddy + Auto-SSL |
+| `GET` / `POST` | `/vps/[id]/deploy` | Upload web frontend/backend & auto-install dependensi VPS yang kurang |
+| `GET` / `POST` | `/install` | Cari katalog paket (`?q=`) atau install preset/paket kustom |
+| `GET` / `POST` | `/pterodactyl/[id]` | Baca atau simpan HTML/CSS kustom Pterodactyl |
+| `GET` | `/health` | Status kesehatan layanan |
 
-### Catatan Deployment
+### Keamanan & Lisensi
 
-- Frontend dibangun sebagai ekspor statis (`out/`), sehingga cocok untuk hosting statis seperti Cloudflare Pages, Nginx, atau S3.
-- Hosting statis tidak dapat menjalankan layanan Node.js maupun Rust. Deploy `services/gateway/` dan `services/auth-rust/` secara terpisah menggunakan kontainer, lalu build ulang frontend dengan `NEXT_PUBLIC_AUTH_API_URL` mengarah ke URL publik gateway Anda.
-
-### Keamanan
-
-Lihat [SECURITY.md](SECURITY.md) untuk detail model keamanan dan panduan pelaporan kerentanan secara bertanggung jawab.
-
-### Lisensi
-
-MIT — lihat [LICENSE](LICENSE).
+- Lihat [SECURITY.md](SECURITY.md) untuk detail model keamanan.
+- Berlisensi MIT — lihat [LICENSE](LICENSE).

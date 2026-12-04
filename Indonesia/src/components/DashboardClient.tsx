@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import VpsManager from '@/components/VpsManager';
 
-type User = { email: string; name: string; at: number };
+type User = { id?: string; email: string; name: string };
 
-const KEY = 'aurvezly.session.v1';
+const PROFILE_KEY = 'aurvezly.profile.v1';
+const LEGACY_KEY = 'aurvezly.session.v1';
+const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || '/api/v1').replace(/\/$/, '');
 
 const pages = [
   ['overview', 'Ringkasan', '▦'],
@@ -18,17 +21,11 @@ type Page = (typeof pages)[number][0];
 
 const subtitles: Record<Page, string> = {
   overview: 'Status layanan dan aktivitas akun.',
-  servers: 'Layanan komputasi kamu.',
+  servers: 'Kelola node VPS, perintah SSH, dan instalasi panel.',
   keys: 'Akses AI Gateway.',
   billing: 'Riwayat pembayaran dan invoice.',
   profile: 'Informasi akun demo.',
 };
-
-const demoRows: [string, string, string, string][] = [
-  ['web-prod-01', 'VPS 4C / 8G', '103.24.11.8', 'running'],
-  ['mc-community', 'Minecraft Pro', '103.24.11.19', 'running'],
-  ['worker-ai', 'VPS 2C / 4G', '103.24.11.27', 'reboot'],
-];
 
 const demoInvoices: [string, string, string][] = [
   ['INV-DEMO-1128', '28 Nov 2026', 'Rp 579.000'],
@@ -45,13 +42,31 @@ export default function DashboardClient() {
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    try {
-      const cached = JSON.parse(localStorage.getItem(KEY) || 'null') as User | null;
-      if (!cached) { window.location.replace('/login/'); return; }
-      setUser(cached);
-    } catch {
-      window.location.replace('/login/');
-    }
+    const controller = new AbortController();
+    fetch(`${API}/auth/me/`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
+      .then((response) => (response.ok ? (response.json() as Promise<User>) : null))
+      .then((activeUser) => {
+        if (!activeUser?.email) {
+          window.location.replace('/login/');
+          return;
+        }
+        const profile = {
+          id: activeUser.id,
+          email: activeUser.email,
+          name: activeUser.name || activeUser.email.split('@')[0],
+        };
+        setUser(profile);
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ email: profile.email, name: profile.name }));
+        } catch {
+          // Abaikan error penyimpanan lokal.
+        }
+      })
+      .catch((cause) => {
+        if (cause instanceof Error && cause.name === 'AbortError') return;
+        window.location.replace('/login/');
+      });
+    return () => controller.abort();
   }, []);
 
   const notify = (message: string) => {
@@ -59,8 +74,22 @@ export default function DashboardClient() {
     window.setTimeout(() => setToast(''), 2400);
   };
 
-  const logout = () => {
-    localStorage.removeItem(KEY);
+  const logout = async () => {
+    try {
+      await fetch(`${API}/auth/logout/`, {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+      });
+    } catch {
+      // Lanjutkan pembersihan lokal.
+    }
+    try {
+      localStorage.removeItem(PROFILE_KEY);
+      localStorage.removeItem(LEGACY_KEY);
+    } catch {
+      // Abaikan error penyimpanan lokal.
+    }
     window.location.assign('/login/');
   };
 
@@ -110,7 +139,14 @@ export default function DashboardClient() {
             <>
               <div className="welcome-line">
                 <div><h2>Halo, {user.name}</h2><p>Ini ringkasan ruang kerja demo kamu.</p></div>
-                <a className="button blue-button" href="/#services">Tambah layanan</a>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="button glass-button small" onClick={() => setPage('servers')}>
+                    Kelola VPS
+                  </button>
+                  <a className="button blue-button small" href="/vps/">
+                    Buka Konsol VPS
+                  </a>
+                </div>
               </div>
               <section className="metric-grid">
                 <article className="glass metric"><span>Server aktif</span><b>3</b><small>2 VPS · 1 Minecraft</small></article>
@@ -136,21 +172,7 @@ export default function DashboardClient() {
             </>
           )}
 
-          {page === 'servers' && (
-            <section className="glass dashboard-panel">
-              <div className="panel-title">
-                <h3>Daftar server</h3>
-                <button className="button blue-button small" onClick={() => notify('Demo: provisioning belum terhubung.')}>Server baru</button>
-              </div>
-              {demoRows.map((r) => (
-                <div className="data-row" key={r[0]}>
-                  <b>{r[0]}</b><span>{r[1]}</span><code>{r[2]}</code>
-                  <span>{r[3] === 'running' ? 'Berjalan' : 'Perlu reboot'}</span>
-                  <button onClick={() => notify('Demo: pengelolaan server belum terhubung.')}>Kelola</button>
-                </div>
-              ))}
-            </section>
-          )}
+          {page === 'servers' && <VpsManager locale="id" apiBase={API} onNotify={notify} />}
 
           {page === 'keys' && (
             <section className="glass dashboard-panel">

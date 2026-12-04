@@ -5,15 +5,15 @@ WORKDIR /build
 # Install build dependencies
 RUN apk add --no-cache git gcc musl-dev
 
-# Copy go.mod and go.sum first for layer caching
-COPY services/vps-manager/go.mod ./
+# Copy go.mod first for layer caching
+COPY services/vps-manage/go.mod ./
 RUN go mod download
 
 # Copy source code
-COPY services/vps-manager/ ./
+COPY services/vps-manage/ ./
 
 # Build the binary
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o vps-manager ./cmd/vpsmgr/
+RUN CGO_ENABLED=1 GOOS=linux go build -o vps-manager ./cmd/vpsmgr/
 
 # Runtime stage
 FROM alpine:3.18

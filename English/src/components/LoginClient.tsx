@@ -6,8 +6,8 @@ import { FormEvent, useEffect, useState } from 'react';
 type AuthUser = { id: string; email: string; name: string };
 type Mode = 'login' | 'signup';
 
-/** Public Hono gateway base URL; strips trailing slash to prevent double-slash paths. */
-const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || 'http://localhost:8787/api/v1').replace(/\/$/, '');
+/** Auth API base URL; defaults to same-origin Next.js API routes. */
+const API = (process.env.NEXT_PUBLIC_AUTH_API_URL || '/api/v1').replace(/\/$/, '');
 
 /**
  * Client authentication screen for `/login/`.
@@ -27,7 +27,7 @@ export default function LoginClient() {
   // Redirect immediately if the browser already carries a valid session cookie.
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${API}/auth/me`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
+    fetch(`${API}/auth/me/`, { credentials: 'include', cache: 'no-store', signal: controller.signal })
       .then((r) => (r.ok ? (r.json() as Promise<AuthUser>) : null))
       .then((user) => {
         if (user) window.location.replace('/dashboard/');
@@ -42,7 +42,7 @@ export default function LoginClient() {
     setError('');
     setBusy(true);
     try {
-      const response = await fetch(`${API}/auth/${mode === 'signup' ? 'signup' : 'login'}`, {
+      const response = await fetch(`${API}/auth/${mode === 'signup' ? 'signup' : 'login'}/`, {
         method: 'POST',
         credentials: 'include',
         cache: 'no-store',
