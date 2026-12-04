@@ -59,16 +59,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install musl-tools for static SQLite
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
       - name: Compile Go Binary
         working-directory: services/vps-manage
         env:
-          CGO_ENABLED: 0
+          CC: musl-gcc
+          CGO_ENABLED: 1
           GOOS: linux
           GOARCH: amd64
-        run: go build -ldflags="-s -w" -o ../../vps-manage-linux-amd64 ./cmd/vpsmgr
+        run: |
+          go mod tidy
+          go build -ldflags="-s -w -linkmode external -extldflags '-static'" -o ../../vps-manage-linux-amd64 ./cmd/vpsmgr
       - uses: actions/upload-artifact@v4
         with:
           name: go-binary
