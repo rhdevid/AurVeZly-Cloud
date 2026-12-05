@@ -1,4 +1,7 @@
-# Local sandbox build helper: the Alpine sandbox has no system C toolchain,
-# so link with the rust-lld shipped inside the Rust toolchain.
-[target.x86_64-unknown-linux-musl]
-linker = "/tmp/rustup/toolchains/stable-x86_64-unknown-linux-musl/lib/rustlib/x86_64-unknown-linux-musl/bin/rust-lld"
+# Cross-compile helper: use rust-lld from the Rust toolchain for musl targets.
+# Do NOT hardcode /tmp/rustup paths — they don't exist on GitHub Actions runners.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+
+[target.x86_64-unknown-linux-gnu]
+linker = "rust-lld"
