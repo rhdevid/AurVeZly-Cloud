@@ -11,36 +11,45 @@ permissions:
 
 jobs:
   build-nextjs:
-    name: Next.js Static Export
+    name: Next.js Static Export (Indonesia)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Indonesia
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
+          cache-dependency-path: Indonesia/package-lock.json
       - run: npm ci
       - run: npm run build
       - name: Archive Next.js Build as ZIP
+        working-directory: Indonesia
         run: |
           if [ -d "out" ]; then
-            zip -r next-js-build.zip out/
+            zip -r ../next-js-build.zip out/
           elif [ -d ".next/standalone" ]; then
             cp -r public .next/standalone/public
             mkdir -p .next/standalone/.next
             cp -r .next/static .next/standalone/.next/static
-            zip -r next-js-build.zip .next/standalone/
+            cd .next/standalone
+            zip -r ../../../next-js-build.zip .
           else
-            zip -r next-js-build.zip .next/ public/ package.json package-lock.json
+            zip -r ../next-js-build.zip .next/ public/ package.json package-lock.json
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: next-js-build
+          name: nextjs-build
           path: next-js-build.zip
 
   build-golang:
     name: Go Binary (vps-manage)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/vps-manage
     steps:
       - uses: actions/checkout@v4
       - name: Install musl-tools for static SQLite
@@ -48,8 +57,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.22'
-      - name: Compile Go Binary (linux amd64)
-        working-directory: services/vps-manage
+      - name: Compile Go Binary
         env:
           CC: musl-gcc
           CGO_ENABLED: 1
@@ -60,32 +68,37 @@ jobs:
           go build -ldflags="-s -w -linkmode external -extldflags '-static'" -o ../../vps-manage-go ./cmd/vpsmgr/
       - uses: actions/upload-artifact@v4
         with:
-          name: vps-manage-go
+          name: go-binary
           path: vps-manage-go
 
   build-rust-x86_64-gnu:
     name: Rust Binary (x86_64-unknown-linux-gnu)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/auth-rust
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: services/auth-rust
-      - name: Compile Rust Release Binary (x86_64 GNU)
+      - name: Compile Rust Release Binary
         run: |
-          cargo build --release --manifest-path services/auth-rust/Cargo.toml
-          BIN_PATH=$(find services/auth-rust/target/release -maxdepth 1 -type f -executable ! -name "*.d" | head -n 1)
-          cp "$BIN_PATH" ./rust-x86_64-unknown-linux-gnu
+          cargo build --release
+          BIN_PATH=$(find target/release -maxdepth 1 -type f -executable ! -name "*.d" | head -n 1)
+          cp "$BIN_PATH" ../../rust-x86_64-unknown-linux-gnu
       - uses: actions/upload-artifact@v4
         with:
-          name: rust-x86_64-unknown-linux-gnu
+          name: rust-x86_64-gnu
           path: rust-x86_64-unknown-linux-gnu
 
   build-rust-arm64-musl:
     name: Rust Binary (aarch64-unknown-linux-musl)
     runs-on: ubuntu-latest
-    needs: [build-rust-x86_64-gnu]
+    defaults:
+      run:
+        working-directory: services/auth-rust
     steps:
       - uses: actions/checkout@v4
       - name: Build ARM64 musl (houseabsolute/actions-rust-cross)
@@ -99,11 +112,10 @@ jobs:
           cp "$BIN_PATH" ./aarch64-unknown-linux-musl
       - uses: actions/upload-artifact@v4
         with:
-          name: aarch64-unknown-linux-musl
+          name: rust-arm64-musl
           path: aarch64-unknown-linux-musl
 
   publish-release:
-    name: Publish GitHub Release
     needs: [build-nextjs, build-golang, build-rust-x86_64-gnu, build-rust-arm64-musl]
     runs-on: ubuntu-latest
     steps:
@@ -124,7 +136,7 @@ jobs:
           tag_name: ${{ steps.meta.outputs.TAG }}
           name: Release ${{ steps.meta.outputs.TAG }} (${{ github.sha }})
           files: |
-            artifacts/next-js-build/next-js-build.zip
-            artifacts/vps-manage-go/vps-manage-go
-            artifacts/rust-x86_64-unknown-linux-gnu/rust-x86_64-unknown-linux-gnu
-            artifacts/aarch64-unknown-linux-musl/aarch64-unknown-linux-musl
+            artifacts/nextjs-build/next-js-build.zip
+            artifacts/go-binary/vps-manage-go
+            artifacts/rust-x86_64-gnu/rust-x86_64-unknown-linux-gnu
+            artifacts/rust-arm64-musl/aarch64-unknown-linux-musl
