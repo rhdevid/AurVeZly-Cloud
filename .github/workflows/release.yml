@@ -31,13 +31,13 @@ jobs:
           if [ -d "out" ]; then
             zip -r ../next-js-build.zip out/
           elif [ -d ".next/standalone" ]; then
-            cp -r public .next/standalone/public
+            mkdir -p .next/standalone/public
             mkdir -p .next/standalone/.next
             cp -r .next/static .next/standalone/.next/static
             cd .next/standalone
             zip -r ../../../next-js-build.zip .
           else
-            zip -r ../next-js-build.zip .next/ public/ package.json package-lock.json
+            zip -r ../next-js-build.zip .next/ package.json package-lock.json
           fi
       - uses: actions/upload-artifact@v4
         with:
@@ -96,9 +96,6 @@ jobs:
   build-rust-arm64-musl:
     name: Rust Binary (aarch64-unknown-linux-musl)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: services/auth-rust
     steps:
       - uses: actions/checkout@v4
       - name: Build ARM64 musl (houseabsolute/actions-rust-cross)
@@ -108,7 +105,10 @@ jobs:
           args: --release --manifest-path services/auth-rust/Cargo.toml
       - name: Copy ARM64 musl binary
         run: |
-          BIN_PATH=$(find services/auth-rust/target/aarch64-unknown-linux-musl/release -maxdepth 1 -type f -executable ! -name "*.d" | head -n 1)
+          BIN_PATH=$(find . -path "*/aarch64-unknown-linux-musl/release/aurvezly-auth" -type f -executable 2>/dev/null | head -n 1)
+          if [ -z "$BIN_PATH" ]; then
+            BIN_PATH=$(find services/auth-rust/target/aarch64-unknown-linux-musl/release -maxdepth 1 -type f -executable ! -name "*.d" 2>/dev/null | head -n 1)
+          fi
           cp "$BIN_PATH" ./aarch64-unknown-linux-musl
       - uses: actions/upload-artifact@v4
         with:
