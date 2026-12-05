@@ -2,10 +2,10 @@ package ssh
 
 import (
 	"crypto/rand"
+	"crypto/rsa"
 	"encoding/base64"
 	"fmt"
 	"io"
-	"net"
 	"os"
 	"sync"
 	"time"
@@ -160,13 +160,24 @@ func ExecuteCommand(host string, port int, username, password, command string) (
 
 // GenerateKeyPair generates a new SSH key pair
 func GenerateKeyPair() (privateKey []byte, publicKey []byte, err error) {
-	privateKey, err := ssh.GenerateKey([]byte(randBytes(32)))
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	publicKeyBytes := ssh.MarshalPublicKey(privateKey.PublicKey())
-	return privateKey, publicKeyBytes, nil
+	signer, err := ssh.NewSignerFromKey(key)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	privateKeyBytes, err := ssh.MarshalPrivateKey(key, "")
+	if err != nil {
+		return nil, nil, err
+	}
+
+	publicKeyBytes := ssh.MarshalPublicKey(signer.PublicKey())
+
+	return privateKeyBytes, publicKeyBytes, nil
 }
 
 func randBytes(n int) []byte {
