@@ -3,9 +3,11 @@ package ssh
 import (
 	"crypto/rand"
 	"crypto/rsa"
-	"encoding/base64"
+	"crypto/x509"
+	"encoding/pem"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"sync"
 	"time"
@@ -86,7 +88,6 @@ func (c *SSHClient) ExecuteScript(script string) (string, error) {
 	}
 	defer session.Close()
 
-	// Write script to temp file on remote
 	writeCmd := fmt.Sprintf("cat > /tmp/install_script.sh << 'EOF'\n%s\nEOF\nchmod +x /tmp/install_script.sh\nbash /tmp/install_script.sh", script)
 	output, err := session.CombinedOutput(writeCmd)
 	if err != nil {
@@ -170,12 +171,16 @@ func GenerateKeyPair() (privateKey []byte, publicKey []byte, err error) {
 		return nil, nil, err
 	}
 
-	privateKeyBytes, err := ssh.MarshalPrivateKey(key, "")
+	// Marshal private key to PKCS8 PEM block
+	privateKeyDER, err := x509.MarshalPKCS8PrivateKey(key)
 	if err != nil {
 		return nil, nil, err
 	}
+	privateKeyBlock := pem.Block{Type: "PRIVATE KEY", Bytes: privateKeyDER}
+	privateKeyBytes := pem.EncodeToMemory(&privateKeyBlock)
 
-	publicKeyBytes := ssh.MarshalPublicKey(signer.PublicKey())
+	// Marshal public key to OpenSSH authorized_keys format
+	publicKeyBytes := ssh.MarshalAuthorizedKey(signer.PublicKey())
 
 	return privateKeyBytes, publicKeyBytes, nil
 }
