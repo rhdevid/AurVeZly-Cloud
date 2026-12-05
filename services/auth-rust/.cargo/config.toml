@@ -1,7 +1,4 @@
-# Cross-compile helper: use rust-lld from the Rust toolchain for musl targets.
-# Do NOT hardcode /tmp/rustup paths — they don't exist on GitHub Actions runners.
-[target.aarch64-unknown-linux-musl]
-linker = "rust-lld"
-
-[target.x86_64-unknown-linux-gnu]
-linker = "rust-lld"
+# Cross-compile notes:
+# - x86_64-unknown-linux-gnu: use default system linker (gcc/cc on ubuntu-latest runner)
+# - aarch64-unknown-linux-musl: handled by houseabsolute/actions-rust-cross internally
+# Do NOT hardcode rust-lld here — it breaks on runners without system C libraries.
