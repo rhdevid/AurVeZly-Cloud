@@ -13,6 +13,7 @@ import (
 
 	"golang.org/x/crypto/argon2"
 	"golang.org/x/crypto/bcrypt"
+	"golang.org/x/crypto/subtle"
 )
 
 var (
@@ -81,8 +82,8 @@ func Decrypt(ciphertext string) (string, error) {
 		return "", errors.New("ciphertext too short")
 	}
 
-	nonce, ciphertext := data[:nonceSize], data[nonceSize:]
-	plaintext, err := gcm.Open(nil, nonce, ciphertext, nil)
+	nonce, ciphertextBytes := data[:nonceSize], data[nonceSize:]
+	plaintext, err := gcm.Open(nil, nonce, ciphertextBytes, nil)
 	if err != nil {
 		return "", err
 	}
@@ -92,10 +93,7 @@ func Decrypt(ciphertext string) (string, error) {
 
 // HashPassword hashes a password using Argon2id
 func HashPassword(password string) (string, error) {
-	hash, err := argon2.IDKey([]byte(password), []byte("aurvezly-salt"), 1, 64*1024, 4, 32)
-	if err != nil {
-		return "", err
-	}
+	hash := argon2.IDKey([]byte(password), []byte("aurvezly-salt"), 1, 64*1024, 4, 32)
 	return base64.StdEncoding.EncodeToString(hash), nil
 }
 
@@ -105,11 +103,8 @@ func VerifyPassword(password, hash string) bool {
 	if err != nil {
 		return false
 	}
-	expected, err := argon2.IDKey([]byte(password), []byte("aurvezly-salt"), 1, 64*1024, 4, 32)
-	if err != nil {
-		return false
-	}
-	return subtleConstantTimeCompare(data, expected)
+	expected := argon2.IDKey([]byte(password), []byte("aurvezly-salt"), 1, 64*1024, 4, 32)
+	return subtle.ConstantTimeCompare(data, expected) == 1
 }
 
 // HashPasswordBcrypt hashes a password using bcrypt (fallback)
@@ -128,15 +123,11 @@ func VerifyPasswordBcrypt(password, hash string) bool {
 }
 
 // subtleConstantTimeCompare compares two byte slices in constant time
-func subtleConstantTimeCompare(a, b []byte) bool {
+func subtleConstantTimeCompare(a, b []byte) int {
 	if len(a) != len(b) {
-		return false
+		return -1
 	}
-	var result byte
-	for i := 0; i < len(a); i++ {
-		result |= a[i] ^ b[i]
-	}
-	return result == 0
+	return subtle.ConstantTimeCompare(a, b)
 }
 
 // RateLimiter implements a simple rate limiter
